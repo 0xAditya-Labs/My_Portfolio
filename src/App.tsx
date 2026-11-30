@@ -9,10 +9,10 @@ import {
 } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { useState, lazy, Suspense } from "react";
+import { useState } from "react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-const CommandPalette = lazy(() => import("@/components/CommandPalette"));
+import CommandPalette from "@/components/CommandPalette";
 import MobileFAB from "@/components/MobileFAB";
 import Preloader from "@/components/Preloader";
 
@@ -22,9 +22,7 @@ const RootLayout = () => {
   return (
     <>
       <Outlet />
-      <Suspense fallback={null}>
-        <CommandPalette />
-      </Suspense>
+      <CommandPalette />
       <MobileFAB />
     </>
   );
