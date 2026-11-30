@@ -12,6 +12,8 @@
       "source": "/status-of-user-response/:path(.*)",
       "destination": "https://us.i.posthog.com/:path"
     },
+    { "source": "/resume", "destination": "/Aditya_Chauhan_Resume.pdf" },
+    { "source": "/My_Resume", "destination": "/Aditya_Chauhan_Resume.pdf" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

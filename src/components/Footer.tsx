@@ -109,6 +109,29 @@ const Footer = () => {
               >
                 <Twitter className="w-4 h-4" />
               </a>
+              <a
+                href="https://discord.com/users/adityachauhan0703"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/[0.04] hover:bg-white/[0.09] active:bg-white/[0.12] border border-white hover:border-white text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+                aria-label="Aditya's Discord profile (adityachauhan0703)"
+                title="Discord: adityachauhan0703"
+              >
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18.89 4.16a18.7 18.7 0 0 0-4.66-1.44.07.07 0 0 0-.08.03c-.2.37-.43.86-.59 1.23a17.27 17.27 0 0 0-5.12 0 12.3 12.3 0 0 0-.6-1.23.08.08 0 0 0-.08-.03 18.66 18.66 0 0 0-4.65 1.44.07.07 0 0 0-.03.03C.68 8.8.03 13.3.44 17.75a.08.08 0 0 0 .03.06 18.82 18.82 0 0 0 5.72 2.89.08.08 0 0 0 .08-.03 13.4 13.4 0 0 0 1.17-1.9.08.08 0 0 0-.04-.1 12.5 12.5 0 0 1-1.78-.85.08.08 0 0 1-.01-.13c.12-.09.24-.18.35-.28a.07.07 0 0 1 .08-.01 13.52 13.52 0 0 0 11.52 0 .07.07 0 0 1 .08.01c.11.1.23.19.35.28a.08.08 0 0 1-.01.13 11.8 11.8 0 0 1-1.78.85.08.08 0 0 0-.04.1c.34.66.73 1.3 1.17 1.9a.08.08 0 0 0 .08.03 18.78 18.78 0 0 0 5.73-2.89.08.08 0 0 0 .03-.05c.48-5.15-.81-9.61-3.39-13.6a.07.07 0 0 0-.03-.03z" />
+                  <circle cx="8.5" cy="12" r="1.3" />
+                  <circle cx="15.5" cy="12" r="1.3" />
+                </svg>
+              </a>
             </div>
           </div>
 
@@ -118,7 +141,7 @@ const Footer = () => {
               <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
                 Navigation
               </h4>
-              <nav className="flex flex-col justify-between h-[140px]">
+              <nav className="flex flex-col gap-2 sm:gap-2.5">
                 <a
                   href="/"
                   className="text-[13px] sm:text-sm text-neutral-400 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:text-white leading-none flex items-center"
@@ -166,6 +189,12 @@ const Footer = () => {
                   className="text-[13px] sm:text-sm text-neutral-400 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:text-white leading-none flex items-center"
                 >
                   Contact
+                </a>
+                <a
+                  href="#feedback"
+                  className="text-[13px] sm:text-sm text-neutral-400 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:text-white leading-none flex items-center"
+                >
+                  Feedback
                 </a>
               </nav>
             </div>

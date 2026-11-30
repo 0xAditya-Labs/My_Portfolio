@@ -10,6 +10,7 @@ import OpenSource from "@/components/OpenSource";
 import FAQ from "@/components/FAQ";
 import AnalogSide from "@/components/AnalogSide";
 import Contact from "@/components/Contact";
+import Feedback from "@/components/Feedback";
 import Footer from "@/components/Footer";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -117,6 +118,11 @@ const Index = () => {
         
         {/* Section 8: Contact (Shade 1) */}
         <Contact />
+        
+        {/* Section 9: Feedback (Shade 2) */}
+        <div className="bg-muted/30 dark:bg-card/40 border-t border-border/40 transition-colors duration-300">
+          <Feedback />
+        </div>
         <Footer />
       </div>
     );
@@ -170,6 +176,11 @@ const Index = () => {
         
         {/* Section 8: Contact (Shade 1) */}
         <Contact />
+
+        {/* Section 9: Feedback (Shade 2) */}
+        <div className="bg-muted/30 dark:bg-card/40 border-t border-border/40 transition-colors duration-300">
+          <Feedback />
+        </div>
       </main>
 {/* FIXED FOOTER */}
       {/* 1. inset-0 and h-full make this wrapper cover the whole screen behind the curtain.

@@ -9,7 +9,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import MobileCommandDialog from "@/components/MobileCommandDialog";
-import { Briefcase, Mail, Github, Linkedin, Download, Moon, Sun, Loader, Palette, MessageSquareText } from "lucide-react";
+import { Briefcase, Mail, Github, Linkedin, Download, Moon, Sun, Loader, Palette, MessageSquareText, MessageSquarePlus } from "lucide-react";
 import { useTheme } from "next-themes";
 import { isHardcodedQuery, queryAI } from "@/lib/aiSearch";
 
@@ -270,12 +270,6 @@ const CommandPalette = () => {
         value={searchQuery}
         onValueChange={setSearchQuery}
         onKeyDown={handleInputKeyDown}
-        endAdornment={
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 mr-8 rounded-full border border-blue-500/25 bg-blue-500/10 text-[11px] font-mono font-medium text-blue-500 dark:text-blue-400 whitespace-nowrap select-none">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            Ask AI &middot; &crarr;
-          </span>
-        }
       />
       <CommandList className={isMobile ? "max-h-none flex-1 overflow-y-auto" : "max-h-[380px]"}>
         {!aiResponse && !aiLoading && !canAskAI && (
@@ -406,11 +400,16 @@ const CommandPalette = () => {
             <Mail className="mr-2 h-4 w-4" />
             <span>Contact Me</span>
           </CommandItem>
+          
+          <CommandItem onSelect={() => handleNavigation("#feedback")}>
+            <MessageSquarePlus className="mr-2 h-4 w-4 text-blue-500" />
+            <span>Leave Review & Feedback</span>
+          </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Actions">
           <CommandItem onSelect={() => {
-            window.open('https://drive.google.com/file/d/12E7e1ekxWTeVEhGxGmEuJIaZjH-E4Ht5/view?usp=sharing', '_blank');
+            window.open('/Aditya_Chauhan_Resume.pdf', '_blank');
             setOpen(false);
           }}>
             <Download className="mr-2 h-4 w-4" />

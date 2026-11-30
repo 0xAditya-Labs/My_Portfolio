@@ -147,7 +147,7 @@ const Hero = () => {
               <Button
                 size="lg"
                 className="rounded-full gap-2 px-7 py-5 text-base font-medium btn-premium-shine shadow-sm"
-                onClick={() => window.open('https://drive.google.com/file/d/12E7e1ekxWTeVEhGxGmEuJIaZjH-E4Ht5/view?usp=sharing', '_blank')}
+                onClick={() => window.open('/Aditya_Chauhan_Resume.pdf', '_blank')}
               >
                 View Resume
                 <Download className="w-4 h-4" />

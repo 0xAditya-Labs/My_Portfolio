@@ -67,14 +67,11 @@ const CommandInput = React.forwardRef<
   CommandInputProps
 >(({ className, endAdornment, ...props }, ref) => (
   <div className="flex items-center border-b border-border/70 bg-gradient-to-b from-background to-muted/10 px-4 h-13 sm:h-14 transition-colors" cmdk-input-wrapper="" onClick={(e) => e.stopPropagation()}>
-    <div className="relative mr-3 flex items-center justify-center shrink-0">
-      <Search className="h-4 w-4 text-muted-foreground/70" />
-      <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-    </div>
+    <Search className="mr-3 h-4 w-4 shrink-0 text-muted-foreground/70" />
     <CommandPrimitive.Input
       ref={ref}
       className={cn(
-        "flex h-full w-full rounded-md bg-transparent py-3 pr-8 sm:pr-3 text-sm sm:text-[14.5px] font-normal outline-none placeholder:text-muted-foreground/70 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-full w-full rounded-md bg-transparent py-3 pr-8 sm:pr-4 text-sm sm:text-[14.5px] font-normal outline-none placeholder:text-muted-foreground/70 disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}

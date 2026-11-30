@@ -8,6 +8,7 @@ Languages: English, Hindi, Punjabi
 Email: aditya.chauhan.nitj.ac@gmail.com
 LinkedIn: linkedin.com/in/aditya-chauhan-nitj
 GitHub: github.com/0xAditya-Labs
+Discord: adityachauhan0703
 Portfolio: adityac.codes
 EDUCATION & ACADEMICS:
 1. Dr. B.R. Ambedkar National Institute of Technology Jalandhar (Aug 2023 – Jun 2027)
@@ -105,6 +106,7 @@ const fallbackResponses: Record<string, string> = {
   "analog side": "The Analog Side is a dedicated section on my website showcasing my offline passions and hand-drawn sketches (including Ash-Greninja and Ash Ketchum character studies) created with pen and graphite pencil.",
   "open source": "I am an official reference contributor to XERJ Corpus Hub (xerj-org/xerj, >19,000 GitHub stars), where my TypeScript and 3D canvas patterns were indexed as verified agent reference memory.",
   "xerj": "I am an official reference contributor to XERJ Corpus Hub (xerj-org/xerj, >19,000 GitHub stars); you can verify my contributor profile at hub.xerj.org/contributors/0xAditya-Labs.",
+  "discord": "My Discord username is adityachauhan0703 — feel free to connect or drop a message there!",
 };
 
 function getFallbackResponse(query: string): string | null {

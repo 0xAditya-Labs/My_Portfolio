@@ -326,29 +326,42 @@ const CodingDashboard = () => {
     []
   );
 
-  // Smooth 0.5s real-time line grow from origin to latest rating when scrolled into view
+  // 2-Stage 1-second animation: First draw the line from origin (0-0.7s), then illuminate the gradient area beneath it (0.55-1.0s)
   const [lineDrawPercent, setLineDrawPercent] = useState(0);
+  const [areaOpacity, setAreaOpacity] = useState(0);
 
   useEffect(() => {
     if (!chartsInView) return;
     if (prefersReducedMotion) {
       setLineDrawPercent(100);
+      setAreaOpacity(1);
       return;
     }
 
     let start: number | null = null;
-    const duration = 520; // 0.52s real-time draw from origin (left) to target (right)
+    const lineDuration = 720; // 0.72s to draw the line across the graph
+    const totalDuration = 1000; // 1.0s total: line draws first, then area gradient fills beneath
     let rafId: number;
 
     const step = (timestamp: number) => {
       if (!start) start = timestamp;
       const elapsed = timestamp - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // Clean cubic ease-out
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setLineDrawPercent(eased * 100);
 
-      if (progress < 1) {
+      // Stage 1: Line progressive draw (0 to 100% in 720ms)
+      const lineP = Math.min(elapsed / lineDuration, 1);
+      const lineEased = 1 - Math.pow(1 - lineP, 3); // cubic ease-out
+      setLineDrawPercent(lineEased * 100);
+
+      // Stage 2: Area fill fade-in (begins around 520ms as line nears completion, finishes at 1000ms)
+      if (elapsed > 520) {
+        const areaP = Math.min((elapsed - 520) / (totalDuration - 520), 1);
+        const areaEased = areaP < 0.5 ? 2 * areaP * areaP : 1 - Math.pow(-2 * areaP + 2, 2) / 2;
+        setAreaOpacity(areaEased);
+      } else {
+        setAreaOpacity(0);
+      }
+
+      if (elapsed < totalDuration) {
         rafId = requestAnimationFrame(step);
       }
     };
@@ -806,12 +819,23 @@ const CodingDashboard = () => {
                         {lcRankLine && (
                           <ReferenceLine y={lcRankLine.y} stroke="hsl(var(--muted-foreground)/0.3)" strokeDasharray="4 4" label={{ position: 'insideTopLeft', value: lcRankLine.label, fill: 'hsl(var(--muted-foreground)/0.7)', fontSize: 10 }} />
                         )}
+                        {/* Stage 2: Gradient Area beneath line (illuminates after line is drawn) */}
+                        <Area
+                          type="monotone"
+                          dataKey="rating"
+                          stroke="none"
+                          fill="url(#colorLc)"
+                          fillOpacity={areaOpacity}
+                          isAnimationActive={false}
+                          activeDot={false}
+                        />
+                        {/* Stage 1: Animated curve drawing from origin to current rating */}
                         <Area
                           type="monotone"
                           dataKey="rating"
                           stroke="url(#strokeLc)"
-                          fillOpacity={1}
-                          fill="url(#colorLc)"
+                          fill="none"
+                          fillOpacity={0}
                           strokeWidth={2.5}
                           strokeLinecap="round"
                           isAnimationActive={false}
@@ -906,12 +930,23 @@ const CodingDashboard = () => {
                         {cfRankLine && (
                           <ReferenceLine y={cfRankLine.y} stroke="hsl(var(--muted-foreground)/0.3)" strokeDasharray="4 4" label={{ position: 'insideTopLeft', value: cfRankLine.label, fill: 'hsl(var(--muted-foreground)/0.7)', fontSize: 10 }} />
                         )}
+                        {/* Stage 2: Gradient Area beneath line (illuminates after line is drawn) */}
+                        <Area
+                          type="monotone"
+                          dataKey="rating"
+                          stroke="none"
+                          fill="url(#colorCf)"
+                          fillOpacity={areaOpacity}
+                          isAnimationActive={false}
+                          activeDot={false}
+                        />
+                        {/* Stage 1: Animated curve drawing from origin to current rating */}
                         <Area
                           type="monotone"
                           dataKey="rating"
                           stroke="url(#strokeCf)"
-                          fillOpacity={1}
-                          fill="url(#colorCf)"
+                          fill="none"
+                          fillOpacity={0}
                           strokeWidth={2.5}
                           strokeLinecap="round"
                           isAnimationActive={false}
