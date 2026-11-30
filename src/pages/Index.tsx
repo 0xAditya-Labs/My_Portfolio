@@ -1,11 +1,11 @@
-import { useEffect, useState, useRef, useCallback, lazy, Suspense } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TechStackScroller from "@/components/TechStackScroller";
 import About from "@/components/About";
 import Timeline from "../components/Timeline";
 import Projects from "@/components/Projects";
-const CodingDashboard = lazy(() => import("@/components/CodingDashboard"));
+import CodingDashboard from "@/components/CodingDashboard";
 import OpenSource from "@/components/OpenSource";
 import FAQ from "@/components/FAQ";
 import AnalogSide from "@/components/AnalogSide";
@@ -98,9 +98,7 @@ const Index = () => {
         </div>
         
         {/* Section 4: CodingDashboard (Shade 1) */}
-        <Suspense fallback={<div className="py-24" />}>
-          <CodingDashboard />
-        </Suspense>
+        <CodingDashboard />
         
         {/* Section 5: OpenSource (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
@@ -151,9 +149,7 @@ const Index = () => {
         </div>
         
         {/* Section 4: CodingDashboard (Shade 1) */}
-        <Suspense fallback={<div className="py-24" />}>
-          <CodingDashboard />
-        </Suspense>
+        <CodingDashboard />
         
         {/* Section 5: OpenSource (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
