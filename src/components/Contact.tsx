@@ -69,22 +69,15 @@ const Contact = () => {
                 href="https://linkedin.com/in/aditya-chauhan-nitj"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-block"
+                className="w-full sm:w-auto"
               >
-                <button
-                  type="button"
-                  className="bubble-btn w-full sm:w-auto rounded-full px-6 py-3 text-sm font-semibold tracking-wide hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
+                <Button
+                  variant="outline"
+                  className="w-full sm:w-auto rounded-full gap-2 px-6 py-5 text-sm font-medium border border-border/80 bg-background text-foreground hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] dark:hover:bg-[#0A66C2] dark:hover:text-white dark:hover:border-[#0A66C2] hover:-translate-y-0.5 hover:shadow-md active:scale-95 transition-all duration-200 group"
                 >
-                  <span className="bubble bubble-1" aria-hidden="true" />
-                  <span className="bubble bubble-2" aria-hidden="true" />
-                  <span className="bubble bubble-3" aria-hidden="true" />
-                  <span className="bubble bubble-4" aria-hidden="true" />
-                  <span className="bubble bubble-5" aria-hidden="true" />
-                  <span className="bubble-content">
-                    <span>LinkedIn Message</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </button>
+                  <span>LinkedIn Message</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Button>
               </a>
             </div>
 

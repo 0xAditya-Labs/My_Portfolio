@@ -9,7 +9,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import MobileCommandDialog from "@/components/MobileCommandDialog";
-import { Briefcase, Mail, Github, Linkedin, Download, Moon, Sun, Loader, Palette, MessageSquareText, MessageSquarePlus } from "lucide-react";
+import { Briefcase, Mail, Github, Linkedin, Download, Moon, Sun, Loader, Palette, MessageSquareText } from "lucide-react";
 import { useTheme } from "next-themes";
 import { isHardcodedQuery, queryAI } from "@/lib/aiSearch";
 
@@ -399,11 +399,6 @@ const CommandPalette = () => {
           <CommandItem onSelect={() => handleNavigation("#contact")}>
             <Mail className="mr-2 h-4 w-4" />
             <span>Contact Me</span>
-          </CommandItem>
-          
-          <CommandItem onSelect={() => handleNavigation("#feedback")}>
-            <MessageSquarePlus className="mr-2 h-4 w-4 text-blue-500" />
-            <span>Leave Review & Feedback</span>
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />

@@ -44,7 +44,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#0a0a0a] pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-12 lg:pb-6 relative overflow-hidden text-neutral-300">
+    <footer className="bg-[#0a0a0a] pt-32 sm:pt-40 lg:pt-48 pb-16 sm:pb-12 lg:pb-6 relative overflow-hidden text-neutral-300">
       {/* Black atmospheric lighting system */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden>
         <div
@@ -59,9 +59,9 @@ const Footer = () => {
 
       <div className="max-w-6xl mx-auto px-8 sm:px-16 lg:px-20 relative z-10">
         {/* Main Upper Section: Left Brand + Middle Navigation + Right Animation */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10 lg:gap-8 mb-6 lg:mb-8">
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-10 lg:gap-12 mb-6 lg:mb-8">
           {/* Left Column: Identity & Positioning */}
-          <div className="space-y-5 max-w-sm lg:w-[38%]">
+          <div className="space-y-5 max-w-sm lg:w-1/3">
             {/* Primary Identity Lockup: adityac.codes */}
             <div className="flex items-center gap-2.5">
               <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">
@@ -136,12 +136,12 @@ const Footer = () => {
           </div>
 
           {/* Middle Column: Vertical Navigation */}
-          <div className="lg:w-[26%] flex flex-col lg:items-center">
+          <div className="lg:w-1/3 flex flex-col lg:items-center">
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-4">
                 Navigation
               </h4>
-              <nav className="flex flex-col gap-2 sm:gap-2.5">
+              <nav className="flex flex-col justify-between h-[140px]">
                 <a
                   href="/"
                   className="text-[13px] sm:text-sm text-neutral-400 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:text-white leading-none flex items-center"
@@ -190,45 +190,49 @@ const Footer = () => {
                 >
                   Contact
                 </a>
-                <a
-                  href="#feedback"
-                  className="text-[13px] sm:text-sm text-neutral-400 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:text-white leading-none flex items-center"
-                >
-                  Feedback
-                </a>
               </nav>
             </div>
           </div>
 
           {/* Right Column: HaloSpray Animation */}
-          <div className="lg:w-[36%] w-full flex items-center justify-center lg:justify-end">
+          <div className="lg:w-1/3 w-full flex items-center justify-center lg:justify-end">
             <div
-              className="relative w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[350px] h-[160px] sm:h-[185px] lg:h-[205px] select-none cursor-crosshair"
+              className="relative w-full select-none cursor-crosshair"
+              style={{
+                maxWidth: "420px",
+                aspectRatio: "420 / 220",
+              }}
               aria-hidden="true"
             >
               {/* Radial fade mask that dissolves edges without a square boundary */}
               <div
                 style={{
                   position: "absolute",
-                  inset: "-24px",
+                  inset: "-30px",
                   WebkitMaskImage:
-                    "radial-gradient(ellipse 85% 85% at center, black 45%, transparent 98%)",
+                    "radial-gradient(ellipse 72% 72% at center, black 40%, transparent 100%)",
                   maskImage:
-                    "radial-gradient(ellipse 85% 85% at center, black 45%, transparent 98%)",
+                    "radial-gradient(ellipse 72% 72% at center, black 40%, transparent 100%)",
                 }}
               >
                 {shouldAnimateHalo ? (
                   <HaloSpray
                     background="transparent"
-                    reach={18}
-                    strength={12}
-                    dotSize={118}
-                    scale={100}
+                    reach={14}
+                    strength={5}
+                    dotSize={120}
+                    scale={135}
                     showLogo={true}
                     style={{ width: "100%", height: "100%" }}
                   />
                 ) : (
-                  <div className="w-full h-full" />
+                  <div className="w-full h-full flex items-center justify-center">
+                    <img
+                      src="/logo.webp"
+                      alt="Aditya Chauhan logo"
+                      className="w-16 h-16 object-contain opacity-40 select-none pointer-events-none"
+                    />
+                  </div>
                 )}
               </div>
             </div>
