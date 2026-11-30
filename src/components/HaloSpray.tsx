@@ -560,7 +560,7 @@ function createProgram(gl: WebGLRenderingContext) {
     return prog
 }
 
-function __OriginkitBase_HaloSpray({
+function OriginkitBase_HaloSpray({
     background = DEFAULTS.background,
     density = DEFAULTS.density,
     scale = DEFAULTS.scale,
@@ -610,7 +610,7 @@ function __OriginkitBase_HaloSpray({
     isIntersectingRef.current = isIntersecting
     const rafRef = useRef<number>(0)
     const lastTimeRef = useRef<number>(-1)
-    const frameRef = useRef<(now: number) => void>(() => {})
+    const frameRef = useRef<(now: number) => void>(() => { })
 
     useEffect(() => {
         if (isIntersecting) {
@@ -724,7 +724,7 @@ function __OriginkitBase_HaloSpray({
 
             if (dt > 0) {
                 const e = (tau: number) => 1 - Math.exp(-dt / tau)
-                ptr.over += (ptr.target - ptr.over) * e(ptr.target > ptr.over ? 0.15 : 0.35)
+                ptr.over += (ptr.target - ptr.over) * e(ptr.target > ptr.over ? 0.1 : 0.3)
                 ptr.press += ((ptr.down ? 1 : 0) - ptr.press) * e(0.15)
                 ptr.sx += (ptr.x - ptr.sx) * e(0.08)
                 ptr.sy += (ptr.y - ptr.sy) * e(0.08)
@@ -789,8 +789,8 @@ function __OriginkitBase_HaloSpray({
 
             const ds = k * (clamp(v.dotSize, 50, 200) / 100)
 
-            const pushR = (0.05 + clamp(v.reach, 0, 10) * 0.016) * 1000 * k * (1 + ptr.press)
-            const pushS = clamp(v.strength, 0, 10) * 6 * k * ptr.over
+            const pushR = (0.05 + clamp(v.reach, 0, 30) * 0.016) * 1000 * k * (1 + ptr.press)
+            const pushS = clamp(v.strength, 0, 25) * 6 * k * ptr.over
             const nW = TAU / DRIFT_SEC
 
             const flip = v.mirror ? -1 : 1
@@ -1094,5 +1094,5 @@ const __originkitPresetProps: HaloSprayProps = {
 };
 
 export default function HaloSpray(props: HaloSprayProps = {}) {
-    return <__OriginkitBase_HaloSpray {...__originkitPresetProps} {...props} />;
+    return <OriginkitBase_HaloSpray {...__originkitPresetProps} {...props} />;
 }

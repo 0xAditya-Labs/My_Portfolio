@@ -2,10 +2,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import {
   Github,
   Star,
-  Sparkles,
-  BookOpen,
-  ExternalLink,
   ShieldCheck,
+  ExternalLink,
 } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
@@ -31,8 +29,7 @@ const OpenSource = () => {
           </p>
         </div>
 
-        {/* ── Wide Full-Width Card (Sleek, Compact & Readable at a Glance) ── */}
-        <div className={`w-full ${isVisible ? "scroll-animate scroll-animate-delay-1" : ""}`}>
+        <div className={`max-w-3xl mx-auto ${isVisible ? "scroll-animate scroll-animate-delay-1" : ""}`}>
           <Card className="w-full rounded-2xl sm:rounded-3xl border border-border/60 bg-card shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
             <CardContent className="p-6 sm:p-8 space-y-5">
               
@@ -121,8 +118,8 @@ const OpenSource = () => {
                 ))}
               </div>
 
-              {/* ── Blue Action Links (Consistent with other components) ── */}
-              <div className="pt-4 border-t border-border/40 flex flex-wrap items-center gap-x-6 gap-y-2">
+              {/* ── Single Action Link ── */}
+              <div className="pt-4 border-t border-border/40">
                 <a
                   href="https://github.com/xerj-org/xerj"
                   target="_blank"
@@ -131,28 +128,6 @@ const OpenSource = () => {
                 >
                   <Github className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span>View xerj-org/xerj on GitHub (★ 19k+)</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-
-                <a
-                  href="https://hub.xerj.org/contributors/0xAditya-Labs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline transition-colors"
-                >
-                  <Sparkles className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <span>View Contributor Profile (@0xAditya-Labs)</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-
-                <a
-                  href="https://hub.xerj.org/corpus/0xaditya-labs--my-portfolio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline transition-colors"
-                >
-                  <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <span>Inspect My_Portfolio Corpus on Hub</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>

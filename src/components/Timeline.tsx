@@ -9,7 +9,7 @@ interface TimelineItem {
   companyUrl?: string;
   logo?: string;
   period?: string;
-  summary: string;
+  bullets: string[];
   tags: string[];
 }
 
@@ -21,8 +21,11 @@ const timelineData: TimelineItem[] = [
     companyUrl: "https://accenture.com",
     logo: "/icons/Accenture-Logo (2).webp",
     period: "Jun 2026 – Jul 2026",
-    summary:
-      "Built an internal LangGraph ReAct agent prototype with FastAPI to benchmark retrieval performance, decreasing LLM input-token usage by 34% via doc-string tool-gating (suppressing 93% of out-of-scope calls). Slashed vector-search latency by 69% (to 180ms) by tracing bottlenecks via OpenTelemetry and refactoring ChromaDB into a singleton.",
+    bullets: [
+      "Built an internal LangGraph ReAct agent prototype with FastAPI to benchmark enterprise vector retrieval.",
+      "Slashed vector-search latency by 69% (to 180ms) by tracing bottlenecks via OpenTelemetry and refactoring ChromaDB into a singleton.",
+      "Cut LLM input-token usage by 34% via docstring tool-gating, suppressing 93% of out-of-scope model calls."
+    ],
     tags: ["LangGraph", "FastAPI", "OpenTelemetry", "ChromaDB", "Langfuse", "Python", "RAG"],
   },
   {
@@ -32,8 +35,11 @@ const timelineData: TimelineItem[] = [
     companyUrl: "https://gdg.community.dev/gdg-on-campus-dr-b-r-ambedkar-national-institute-of-technology-jalandhar-india/",
     logo: "/icons/gdg-logo.svg",
     period: "Dec 2024 – May 2026",
-    summary:
-      "Mentored 70+ juniors in advanced DSA cohorts, boosting contest solve-rates by 40%; authored 35 original algorithmic problems with test cases and reference solutions across 16 campus contests; coordinated CodeVerse and CodeHunt for 90+ participants.",
+    bullets: [
+      "Authored 35 original algorithmic problems with test suites and reference solutions across 16 campus contests.",
+      "Mentored 70+ juniors in advanced DSA cohorts, boosting contest solve rates by 40%.",
+      "Coordinated campus flagship contests (CodeVerse & CodeHunt) for 90+ competitive programmers."
+    ],
     tags: ["Competitive Programming", "DSA", "Problem Setting", "Mentorship", "Leadership"],
   },
   {
@@ -43,8 +49,10 @@ const timelineData: TimelineItem[] = [
     companyUrl: "https://departments.nitj.ac.in/dept/cse/home",
     logo: "/icons/NIT-Jalandhar-Logo.webp",
     period: "Dec 2023 – May 2025",
-    summary:
-      "Represented 1 of 6 CSE groups (28 members), streamlining faculty-student communication; initiated process re-engineering across 10+ departments, reducing paperwork by 75%.",
+    bullets: [
+      "Represented 28 CSE departmental members, bridging communication across faculty, students, and administration.",
+      "Initiated process re-engineering across 10+ departments, cutting recurring administrative paperwork by 75%."
+    ],
     tags: ["Leadership", "Process Improvement", "Cross-functional Coordination"],
   },
 ];
@@ -194,9 +202,14 @@ const Timeline = () => {
                     </div>
                   </div>
 
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    {item.summary}
-                  </p>
+                  <ul className="mt-3 space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {item.bullets.map((bullet, bIndex) => (
+                      <li key={bIndex} className="flex items-start gap-2 leading-relaxed">
+                        <span className="w-1.5 h-1.5 rounded-full bg-foreground/40 mt-1.5 shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {item.tags.map((tag) => (
@@ -272,9 +285,14 @@ const Timeline = () => {
                     </div>
                   </div>
 
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    {item.summary}
-                  </p>
+                  <ul className="mt-3 space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {item.bullets.map((bullet, bIndex) => (
+                      <li key={bIndex} className="flex items-start gap-2 leading-relaxed">
+                        <span className="w-1.5 h-1.5 rounded-full bg-foreground/40 mt-1.5 shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {item.tags.map((tag) => (

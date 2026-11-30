@@ -102,7 +102,7 @@ const AnalogSide = () => {
       className="py-16 lg:py-20 bg-transparent relative scroll-mt-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
+
         {/* Section Header - Consistent with Projects, About & FAQ */}
         <div className={`mb-10 ${isVisible ? 'scroll-animate' : ''}`}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -114,7 +114,10 @@ const AnalogSide = () => {
                 The Analog Side
               </h2>
               <p className="text-muted-foreground text-sm md:text-base max-w-2xl leading-relaxed">
-                Life beyond terminals, compilers, and algorithmic contests. This is where I document offline pursuits, hands-on crafts, sports, and creative hobbies—grounding the digital work with physical patience, visual thinking, and balance.
+                Life beyond terminals, compilers, and algorithmic contests.
+                {/* This is where I document offline pursuits, hands-on crafts, sports, and creative hobbies—grounding the digital work with physical patience, visual thinking, and balance. */}
+                <br />
+                Kicking off my polymathic genes into action.
               </p>
             </div>
 
@@ -128,13 +131,12 @@ const AnalogSide = () => {
                       if (!cat.comingSoon) setSelectedCategory(cat.id);
                     }}
                     disabled={cat.comingSoon}
-                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
-                      cat.comingSoon
-                        ? "opacity-50 cursor-not-allowed text-muted-foreground"
-                        : selectedCategory === cat.id
+                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap ${cat.comingSoon
+                      ? "opacity-50 cursor-not-allowed text-muted-foreground"
+                      : selectedCategory === cat.id
                         ? "bg-foreground text-background shadow-sm"
                         : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-gray-700/50"
-                    }`}
+                      }`}
                   >
                     {cat.label}
                     {cat.comingSoon ? (

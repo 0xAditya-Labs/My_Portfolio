@@ -17,8 +17,18 @@ const BOX_T = 8
 
 const TURNS_PER_SEC = 0.01
 
-const ORBIT_ACCEL = 0.6
-const ORBIT_DAMP = 0.85
+// Env toggle:
+// - true  => click & hold (drag) required to rotate the globe
+// - false => hover cursor over the globe to spin freely without holding
+const rawHoldFlag =
+    import.meta.env.VITE_HOLD_AND_ROTATE_THE_GLOBE ??
+    import.meta.env.VITE_hold_and_rotate_the_globe ??
+    "false"
+const HOLD_AND_ROTATE_THE_GLOBE = String(rawHoldFlag).trim().toLowerCase() === "true"
+
+// Calibrated spin: hover orbit is tuned to be noticeably smoother and slightly slower (~37% slower) for controlled elegance
+const ORBIT_ACCEL = HOLD_AND_ROTATE_THE_GLOBE ? 0.55 : 0.38
+const ORBIT_DAMP = HOLD_AND_ROTATE_THE_GLOBE ? 0.85 : 0.88
 
 const OUTLINE_PX = 0.75
 
@@ -372,7 +382,7 @@ const DEFAULT_PALETTE: Required<PaletteMap> = {
     color5: "#7B5770",
 }
 
-function __OriginkitBase_GabrielGraph(props: Props) {
+function OriginkitBase_GabrielGraph(props: Props) {
     const {
         background = "transparent",
         baseColor = "#607B96",
@@ -503,28 +513,65 @@ function __OriginkitBase_GabrielGraph(props: Props) {
         let pendX = 0
         let pendY = 0
         let dragging = false
+        let hasLast = false
         let lastX = 0
         let lastY = 0
+
         const onDown = (ev: PointerEvent) => {
-            if (ev.button !== 0) return
+            if (ev.pointerType !== "touch" && ev.button !== 0) return
+            if (!HOLD_AND_ROTATE_THE_GLOBE && ev.pointerType !== "touch") return
             dragging = true
+            hasLast = true
             lastX = ev.clientX
             lastY = ev.clientY
-            try {
-                host.setPointerCapture(ev.pointerId)
-            } catch {
-                // Ignore if pointer capture is unsupported
+            if (HOLD_AND_ROTATE_THE_GLOBE) {
+                try {
+                    host.setPointerCapture(ev.pointerId)
+                } catch {
+                    // Ignore if pointer capture is unsupported
+                }
             }
         }
+        const onEnter = (ev: PointerEvent) => {
+            if (HOLD_AND_ROTATE_THE_GLOBE || ev.pointerType === "touch") return
+            hasLast = true
+            lastX = ev.clientX
+            lastY = ev.clientY
+        }
         const onMove = (ev: PointerEvent) => {
-            if (!dragging) return
+            if (HOLD_AND_ROTATE_THE_GLOBE) {
+                if (!dragging) return
+                pendX += ev.clientX - lastX
+                pendY += ev.clientY - lastY
+                lastX = ev.clientX
+                lastY = ev.clientY
+                return
+            }
+
+            // Hover mode: mouse/pen spins without holding; touch only responds when pressed
+            if (ev.pointerType === "touch" && !dragging) return
+            if (!hasLast) {
+                hasLast = true
+                lastX = ev.clientX
+                lastY = ev.clientY
+                return
+            }
             pendX += ev.clientX - lastX
             pendY += ev.clientY - lastY
             lastX = ev.clientX
             lastY = ev.clientY
         }
+        const onLeave = () => {
+            if (!HOLD_AND_ROTATE_THE_GLOBE) {
+                hasLast = false
+                dragging = false
+            }
+        }
         const onUp = (ev: PointerEvent) => {
             dragging = false
+            if (!HOLD_AND_ROTATE_THE_GLOBE) {
+                hasLast = false
+            }
             try {
                 if (host.hasPointerCapture(ev.pointerId)) {
                     host.releasePointerCapture(ev.pointerId)
@@ -533,10 +580,20 @@ function __OriginkitBase_GabrielGraph(props: Props) {
                 // Ignore
             }
         }
-        host.addEventListener("pointerdown", onDown, { passive: true })
-        window.addEventListener("pointermove", onMove, { passive: true })
-        window.addEventListener("pointerup", onUp, { passive: true })
-        window.addEventListener("pointercancel", onUp, { passive: true })
+
+        if (HOLD_AND_ROTATE_THE_GLOBE) {
+            host.addEventListener("pointerdown", onDown, { passive: true })
+            window.addEventListener("pointermove", onMove, { passive: true })
+            window.addEventListener("pointerup", onUp, { passive: true })
+            window.addEventListener("pointercancel", onUp, { passive: true })
+        } else {
+            host.addEventListener("pointerenter", onEnter, { passive: true })
+            host.addEventListener("pointermove", onMove, { passive: true })
+            host.addEventListener("pointerleave", onLeave, { passive: true })
+            host.addEventListener("pointerdown", onDown, { passive: true })
+            host.addEventListener("pointerup", onUp, { passive: true })
+            host.addEventListener("pointercancel", onUp, { passive: true })
+        }
 
         const vp = new Float32Array(16)
         const pal = new Float32Array(PALETTE_SIZE * 3)
@@ -661,10 +718,19 @@ function __OriginkitBase_GabrielGraph(props: Props) {
                 rafRef.current = 0
             }
             canvas.removeEventListener("webglcontextlost", onContextLost)
-            host.removeEventListener("pointerdown", onDown)
-            window.removeEventListener("pointermove", onMove)
-            window.removeEventListener("pointerup", onUp)
-            window.removeEventListener("pointercancel", onUp)
+            if (HOLD_AND_ROTATE_THE_GLOBE) {
+                host.removeEventListener("pointerdown", onDown)
+                window.removeEventListener("pointermove", onMove)
+                window.removeEventListener("pointerup", onUp)
+                window.removeEventListener("pointercancel", onUp)
+            } else {
+                host.removeEventListener("pointerenter", onEnter)
+                host.removeEventListener("pointermove", onMove)
+                host.removeEventListener("pointerleave", onLeave)
+                host.removeEventListener("pointerdown", onDown)
+                host.removeEventListener("pointerup", onUp)
+                host.removeEventListener("pointercancel", onUp)
+            }
         }
     }, [])
 
@@ -677,8 +743,8 @@ function __OriginkitBase_GabrielGraph(props: Props) {
                 width: "100%",
                 height: "100%",
                 overflow: "hidden",
-                touchAction: "none",
-                cursor: "grab",
+                touchAction: HOLD_AND_ROTATE_THE_GLOBE ? "none" : "pan-y",
+                cursor: HOLD_AND_ROTATE_THE_GLOBE ? "grab" : "default",
                 background,
                 transform: "translateZ(0)",
                 WebkitBackfaceVisibility: "hidden",
@@ -695,7 +761,7 @@ function __OriginkitBase_GabrielGraph(props: Props) {
 
 GabrielGraph.displayName = "Gabriel Graph"
 
-export const THEME_CONFIGS = {
+const THEME_CONFIGS = {
     darkMode: {
         background: "transparent",
         baseColor: "#607B96",
@@ -741,5 +807,5 @@ export default function GabrielGraph(props: GabrielGraphProps = {}) {
     const isLight = mounted && (resolvedTheme === "light" || theme === "light")
     const activePreset = isLight ? THEME_CONFIGS.lightMode : THEME_CONFIGS.darkMode
 
-    return <__OriginkitBase_GabrielGraph {...activePreset} {...props} nodes={props.nodes ?? false} />
+    return <OriginkitBase_GabrielGraph {...activePreset} {...props} nodes={props.nodes ?? false} />
 }

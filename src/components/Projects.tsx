@@ -3,19 +3,18 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import ProjectDetailModal from "@/components/ProjectDetailModal";
 import { projectsData } from "@/data/projects";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { preloadImages } from "@/lib/imagePreloader";
 import GabrielGraph from "@/components/GabrielGraph";
 
 type ProjectItem = (typeof projectsData)[number];
 
+const PAGE_SIZE = 3;
+
 const Projects = () => {
   const { ref: projectsRef, isVisible: projectsVisible } = useScrollAnimation();
-  const isMobile = useIsMobile();
   const [filter, setFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const pageSize = isMobile ? 3 : 6;
-  const [visibleCount, setVisibleCount] = useState(pageSize);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const preloaded = useRef<Set<string>>(new Set());
 
   const projects = projectsData;
@@ -35,10 +34,10 @@ const Projects = () => {
     return projects.indexOf(a) - projects.indexOf(b);
   });
 
-  // Reset pagination when filter/device changes
+  // Reset pagination when filter changes
   useEffect(() => {
-    setVisibleCount(pageSize);
-  }, [filter, pageSize]);
+    setVisibleCount(PAGE_SIZE);
+  }, [filter]);
 
   const visibleProjects = useMemo(
     () => displayedProjects.slice(0, visibleCount),
@@ -47,8 +46,8 @@ const Projects = () => {
 
   const canShowMore = visibleCount < displayedProjects.length;
   const nextBatch = useMemo(
-    () => displayedProjects.slice(visibleCount, visibleCount + pageSize),
-    [displayedProjects, visibleCount, pageSize]
+    () => displayedProjects.slice(visibleCount, visibleCount + PAGE_SIZE),
+    [displayedProjects, visibleCount]
   );
 
   const preloadOnce = (paths: string[]) => {
@@ -119,7 +118,7 @@ const Projects = () => {
                         : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-gray-700/50"
                     }`}
                   >
-                    AI/ML
+                    GenAI/ML
                   </button>
                 </div>
               </div>
@@ -129,7 +128,7 @@ const Projects = () => {
             <div className="flex items-center justify-start shrink-0">
               <div
                 className="w-[180px] h-[180px] sm:w-[200px] sm:h-[200px] relative select-none will-change-transform transform-gpu"
-                title="Interactive 3D Gabriel Graph - Drag to orbit"
+                title="Interactive 3D Gabriel Graph"
               >
                 <GabrielGraph background="transparent" nodes={false} style={{ width: "100%", height: "100%" }} />
               </div>
@@ -169,12 +168,12 @@ const Projects = () => {
                   alt={project.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-64 object-contain group-hover:scale-110 transition-transform duration-300 bg-gray-100 dark:bg-gray-800"
+                  className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500 bg-gray-100 dark:bg-gray-800"
                 />
               </div>
 
               <div className="p-6 space-y-4">
-                <h3 className="text-2xl font-bold">{project.title}</h3>
+                <h3 className="text-base sm:text-lg font-bold leading-snug">{project.title}</h3>
                 <p className="text-muted-foreground line-clamp-2">
                   {project.description}
                 </p>
@@ -209,8 +208,8 @@ const Projects = () => {
                       }}
                       className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-500/15 px-4 py-2 -ml-4 rounded-lg transition-colors"
                     >
-                      View Project
-                      <ExternalLink className="w-4 h-4" />
+                      See how it's built
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -228,7 +227,7 @@ const Projects = () => {
               onFocus={() => preloadOnce(nextBatch.map((p) => p.image))}
               onTouchStart={() => preloadOnce(nextBatch.map((p) => p.image))}
               onClick={() =>
-                setVisibleCount((c) => Math.min(c + pageSize, displayedProjects.length))
+                setVisibleCount((c) => Math.min(c + PAGE_SIZE, displayedProjects.length))
               }
               className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-medium text-foreground hover:bg-secondary/80 transition-colors"
               aria-label="Show more projects"

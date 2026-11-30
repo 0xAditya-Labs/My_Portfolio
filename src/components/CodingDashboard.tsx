@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { fetchCodingJourneyStats } from "@/lib/codingStats";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -313,9 +313,51 @@ const CodingDashboard = () => {
     visible: boolean; x: number; y: number; left: number; top: number; text: string;
   }>({ visible: false, x: 0, y: 0, left: 0, top: 0, text: "" });
 
-  // IntersectionObserver ref for count-up trigger
+  // IntersectionObserver refs for count-up and chart draw triggers
   const statsRowRef = useRef<HTMLDivElement | null>(null);
   const statsInView = useInView(statsRowRef);
+  const chartsRowRef = useRef<HTMLDivElement | null>(null);
+  const chartsInView = useInView(chartsRowRef);
+  const prefersReducedMotion = useMemo(
+    () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    []
+  );
+
+  // Smooth 0.5s real-time line grow from origin to latest rating when scrolled into view
+  const [lineDrawPercent, setLineDrawPercent] = useState(0);
+
+  useEffect(() => {
+    if (!chartsInView) return;
+    if (prefersReducedMotion) {
+      setLineDrawPercent(100);
+      return;
+    }
+
+    let start: number | null = null;
+    const duration = 520; // 0.52s real-time draw from origin (left) to target (right)
+    let rafId: number;
+
+    const step = (timestamp: number) => {
+      if (!start) start = timestamp;
+      const elapsed = timestamp - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // Clean cubic ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setLineDrawPercent(eased * 100);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [chartsInView, prefersReducedMotion]);
 
   // Count-up values for the 4 headline cards
   const lcMaxRating = useCountUp(stats?.leetcode?.maxRating ?? null, statsInView);
@@ -688,7 +730,7 @@ const CodingDashboard = () => {
         </div>
 
         {/* Rating Trend Charts */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 items-stretch">
+        <div ref={chartsRowRef} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 items-stretch">
 
           {/* LeetCode Rating History */}
           <Card className="cj-chart-card flex flex-col h-full">
@@ -711,58 +753,77 @@ const CodingDashboard = () => {
             </CardHeader>
             <CardContent>
               {lcChartData.length > 0 ? (
-                <ResponsiveContainer width="100%" height={195}>
-                  <AreaChart
-                    data={lcChartData}
-                    margin={{ left: 0, right: 12, top: 6, bottom: 12 }}
-                    onMouseMove={(e: ChartMouseEvent) => {
-                      if (e.isTooltipActive && e.activePayload) {
-                        setLcHovered(e.activePayload[0].payload);
-                      } else {
-                        setLcHovered(null);
-                      }
-                    }}
-                    onMouseLeave={() => setLcHovered(null)}
-                  >
-                    <defs>
-                      <linearGradient id="colorLc" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#5e6ad2" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#5e6ad2" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--foreground)/0.04)" vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      stroke="hsl(var(--muted-foreground))"
-                      fontSize={10}
-                      interval={xAxisInterval(lcChartData.length)}
-                      tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
-                      tickLine={false}
-                      axisLine={false}
-                    />
-                    <YAxis
-                      stroke="hsl(var(--muted-foreground))"
-                      fontSize={10}
-                      tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
-                      tickLine={false}
-                      axisLine={false}
-                      domain={["auto", "auto"]}
-                    />
-                    <Tooltip content={<></>} cursor={{ stroke: "hsl(var(--muted-foreground)/0.2)", strokeWidth: 1, strokeDasharray: "4 4" }} />
-                    {lcRankLine && (
-                      <ReferenceLine y={lcRankLine.y} stroke="hsl(var(--muted-foreground)/0.3)" strokeDasharray="4 4" label={{ position: 'insideTopLeft', value: lcRankLine.label, fill: 'hsl(var(--muted-foreground)/0.7)', fontSize: 10 }} />
-                    )}
-                    <Area
-                      type="monotone"
-                      dataKey="rating"
-                      stroke="#5e6ad2"
-                      fillOpacity={1}
-                      fill="url(#colorLc)"
-                      strokeWidth={2}
-                      activeDot={{ r: 4, fill: "#5e6ad2", stroke: "transparent" }}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
+                chartsInView ? (
+                  <div className="animate-in fade-in duration-300">
+                    <ResponsiveContainer width="100%" height={195}>
+                      <AreaChart
+                        data={lcChartData}
+                        margin={{ left: 0, right: 12, top: 6, bottom: 12 }}
+                        onMouseMove={(e: ChartMouseEvent) => {
+                          if (e.isTooltipActive && e.activePayload) {
+                            setLcHovered(e.activePayload[0].payload);
+                          } else {
+                            setLcHovered(null);
+                          }
+                        }}
+                        onMouseLeave={() => setLcHovered(null)}
+                      >
+                        <defs>
+                          <clipPath id="lcLineGrowClip">
+                            <rect x="0" y="0" width={`${lineDrawPercent}%`} height="100%" />
+                          </clipPath>
+                          <linearGradient id="strokeLc" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stopColor="#38bdf8" />
+                            <stop offset="35%" stopColor="#5e6ad2" />
+                            <stop offset="72%" stopColor="#a855f7" />
+                            <stop offset="100%" stopColor="#ec4899" />
+                          </linearGradient>
+                          <linearGradient id="colorLc" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.26} />
+                            <stop offset="55%" stopColor="#5e6ad2" stopOpacity={0.1} />
+                            <stop offset="95%" stopColor="#38bdf8" stopOpacity={0} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--foreground)/0.04)" vertical={false} />
+                        <XAxis
+                          dataKey="date"
+                          stroke="hsl(var(--muted-foreground))"
+                          fontSize={10}
+                          interval={xAxisInterval(lcChartData.length)}
+                          tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
+                          tickLine={false}
+                          axisLine={false}
+                        />
+                        <YAxis
+                          stroke="hsl(var(--muted-foreground))"
+                          fontSize={10}
+                          tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
+                          tickLine={false}
+                          axisLine={false}
+                          domain={["auto", "auto"]}
+                        />
+                        <Tooltip content={<></>} cursor={{ stroke: "hsl(var(--muted-foreground)/0.2)", strokeWidth: 1, strokeDasharray: "4 4" }} />
+                        {lcRankLine && (
+                          <ReferenceLine y={lcRankLine.y} stroke="hsl(var(--muted-foreground)/0.3)" strokeDasharray="4 4" label={{ position: 'insideTopLeft', value: lcRankLine.label, fill: 'hsl(var(--muted-foreground)/0.7)', fontSize: 10 }} />
+                        )}
+                        <Area
+                          type="monotone"
+                          dataKey="rating"
+                          stroke="url(#strokeLc)"
+                          fillOpacity={1}
+                          fill="url(#colorLc)"
+                          strokeWidth={2.5}
+                          strokeLinecap="round"
+                          isAnimationActive={false}
+                          clipPath="url(#lcLineGrowClip)"
+                          activeDot={{ r: 4, fill: "#a855f7", stroke: "transparent" }}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                ) : (
+                  <div className="h-[195px]" aria-hidden="true" />
+                )
               ) : (
                 <div className="h-[195px] flex items-center justify-center text-muted-foreground text-sm">
                   No data available
@@ -792,58 +853,77 @@ const CodingDashboard = () => {
             </CardHeader>
             <CardContent>
               {cfChartData.length > 0 ? (
-                <ResponsiveContainer width="100%" height={195}>
-                  <AreaChart
-                    data={cfChartData}
-                    margin={{ left: 0, right: 12, top: 6, bottom: 12 }}
-                    onMouseMove={(e: ChartMouseEvent) => {
-                      if (e.isTooltipActive && e.activePayload) {
-                        setCfHovered(e.activePayload[0].payload);
-                      } else {
-                        setCfHovered(null);
-                      }
-                    }}
-                    onMouseLeave={() => setCfHovered(null)}
-                  >
-                    <defs>
-                      <linearGradient id="colorCf" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#e87a36" stopOpacity={0.25} />
-                        <stop offset="95%" stopColor="#e87a36" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--foreground)/0.04)" vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      stroke="hsl(var(--muted-foreground))"
-                      fontSize={10}
-                      interval={xAxisInterval(cfChartData.length)}
-                      tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
-                      tickLine={false}
-                      axisLine={false}
-                    />
-                    <YAxis
-                      stroke="hsl(var(--muted-foreground))"
-                      fontSize={10}
-                      tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
-                      tickLine={false}
-                      axisLine={false}
-                      domain={["auto", "auto"]}
-                    />
-                    <Tooltip content={<></>} cursor={{ stroke: "hsl(var(--muted-foreground)/0.2)", strokeWidth: 1, strokeDasharray: "4 4" }} />
-                    {cfRankLine && (
-                      <ReferenceLine y={cfRankLine.y} stroke="hsl(var(--muted-foreground)/0.3)" strokeDasharray="4 4" label={{ position: 'insideTopLeft', value: cfRankLine.label, fill: 'hsl(var(--muted-foreground)/0.7)', fontSize: 10 }} />
-                    )}
-                    <Area
-                      type="monotone"
-                      dataKey="rating"
-                      stroke="#e87a36"
-                      fillOpacity={1}
-                      fill="url(#colorCf)"
-                      strokeWidth={2}
-                      activeDot={{ r: 4, fill: "#e87a36", stroke: "transparent" }}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
+                chartsInView ? (
+                  <div className="animate-in fade-in duration-300">
+                    <ResponsiveContainer width="100%" height={195}>
+                      <AreaChart
+                        data={cfChartData}
+                        margin={{ left: 0, right: 12, top: 6, bottom: 12 }}
+                        onMouseMove={(e: ChartMouseEvent) => {
+                          if (e.isTooltipActive && e.activePayload) {
+                            setCfHovered(e.activePayload[0].payload);
+                          } else {
+                            setCfHovered(null);
+                          }
+                        }}
+                        onMouseLeave={() => setCfHovered(null)}
+                      >
+                        <defs>
+                          <clipPath id="cfLineGrowClip">
+                            <rect x="0" y="0" width={`${lineDrawPercent}%`} height="100%" />
+                          </clipPath>
+                          <linearGradient id="strokeCf" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stopColor="#f59e0b" />
+                            <stop offset="38%" stopColor="#e87a36" />
+                            <stop offset="72%" stopColor="#ec4899" />
+                            <stop offset="100%" stopColor="#06b6d4" />
+                          </linearGradient>
+                          <linearGradient id="colorCf" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#e87a36" stopOpacity={0.25} />
+                            <stop offset="55%" stopColor="#ec4899" stopOpacity={0.09} />
+                            <stop offset="95%" stopColor="#06b6d4" stopOpacity={0} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--foreground)/0.04)" vertical={false} />
+                        <XAxis
+                          dataKey="date"
+                          stroke="hsl(var(--muted-foreground))"
+                          fontSize={10}
+                          interval={xAxisInterval(cfChartData.length)}
+                          tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
+                          tickLine={false}
+                          axisLine={false}
+                        />
+                        <YAxis
+                          stroke="hsl(var(--muted-foreground))"
+                          fontSize={10}
+                          tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10 }}
+                          tickLine={false}
+                          axisLine={false}
+                          domain={["auto", "auto"]}
+                        />
+                        <Tooltip content={<></>} cursor={{ stroke: "hsl(var(--muted-foreground)/0.2)", strokeWidth: 1, strokeDasharray: "4 4" }} />
+                        {cfRankLine && (
+                          <ReferenceLine y={cfRankLine.y} stroke="hsl(var(--muted-foreground)/0.3)" strokeDasharray="4 4" label={{ position: 'insideTopLeft', value: cfRankLine.label, fill: 'hsl(var(--muted-foreground)/0.7)', fontSize: 10 }} />
+                        )}
+                        <Area
+                          type="monotone"
+                          dataKey="rating"
+                          stroke="url(#strokeCf)"
+                          fillOpacity={1}
+                          fill="url(#colorCf)"
+                          strokeWidth={2.5}
+                          strokeLinecap="round"
+                          isAnimationActive={false}
+                          clipPath="url(#cfLineGrowClip)"
+                          activeDot={{ r: 4, fill: "#06b6d4", stroke: "transparent" }}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                ) : (
+                  <div className="h-[195px]" aria-hidden="true" />
+                )
               ) : (
                 <div className="h-[195px] flex items-center justify-center text-muted-foreground text-sm">
                   No data available
@@ -936,8 +1016,8 @@ const CodingDashboard = () => {
                         Certificate
                       </button>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                      Advanced to Round 2, securing Global Rank 3172 (AIR 875).
+                    <p className="text-xs sm:text-[13px] text-muted-foreground mt-1 leading-snug">
+                      Round 2 Qualifier &bull; Global Rank 3,172 (AIR 875).
                     </p>
                   </div>
                 </div>
@@ -967,8 +1047,8 @@ const CodingDashboard = () => {
                         </button>
                       </div>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                      Semi-Finalist in 7.0 (2025) and 8.0 (2026), placing in top 0.5% among 170K+ participants.
+                    <p className="text-xs sm:text-[13px] text-muted-foreground mt-1 leading-snug">
+                      2&times; Semi-Finalist (7.0 &amp; 8.0) &bull; Top 0.5% of 170K+ entrants.
                     </p>
                   </div>
                 </div>
@@ -998,8 +1078,8 @@ const CodingDashboard = () => {
                         </button>
                       </div>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                      Qualified for Round 2 (Case Study on Brand Visibility) in Adobe University Hackathon, placing me at Top 1.5% out of 301k+ globally.
+                    <p className="text-xs sm:text-[13px] text-muted-foreground mt-1 leading-snug">
+                      Round 2 Shortlist &bull; Top 1.5% of 301K+ global applicants.
                     </p>
                   </div>
                 </div>
@@ -1019,8 +1099,8 @@ const CodingDashboard = () => {
                         Certificate
                       </button>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                      Secured 3rd position in college-wide coding competition organized by GDG On Campus, NIT Jalandhar.
+                    <p className="text-xs sm:text-[13px] text-muted-foreground mt-1 leading-snug">
+                      3rd Place &bull; NIT Jalandhar flagship coding contest (GDG).
                     </p>
                   </div>
                 </div>

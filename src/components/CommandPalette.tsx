@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -10,18 +9,9 @@ import {
   CommandSeparator,
 } from "@/components/ui/command";
 import MobileCommandDialog from "@/components/MobileCommandDialog";
-import { Briefcase, User, Mail, FileText, Github, Linkedin, Download, Moon, Sun, Sparkles, Loader, Palette } from "lucide-react";
+import { Briefcase, Mail, Github, Linkedin, Download, Moon, Sun, Loader, Palette, MessageSquareText } from "lucide-react";
 import { useTheme } from "next-themes";
-import { isHardcodedQuery } from "@/lib/aiSearch";
-
-// lazy wrapper for queryAI to avoid loading AI-related code on page load
-let _queryAILib: typeof import("@/lib/aiSearch") | null = null;
-const loadQueryAI = async () => {
-  if (!_queryAILib) {
-    _queryAILib = await import("@/lib/aiSearch");
-  }
-  return _queryAILib.queryAI;
-};
+import { isHardcodedQuery, queryAI } from "@/lib/aiSearch";
 
 interface SearchResult {
   id: string;
@@ -33,14 +23,10 @@ interface SearchResult {
   content?: string;
 }
 
-const aiSuggestions = [
-  "What are your top skills",
-  "Tell me about your experience at Accenture",
-  "What's the SwiftCache project about?",
-  "What's your competitive programming background?",
-  "Are you open to full-time roles?",
-  "What's your GPA and university?",
-  "What drives you as an engineer?"
+const askPrompts = [
+  "How did you cut vector latency by 69% at Accenture?",
+  "Walk me through SwiftCache's 160k QPS architecture",
+  "What are your LeetCode, Codeforces & Contest ranks?",
 ];
 
 const CommandPalette = () => {
@@ -48,10 +34,17 @@ const CommandPalette = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [aiResponse, setAiResponse] = useState<string | null>(null);
+  const [aiResponseQuery, setAiResponseQuery] = useState<string>("");
   const [aiLoading, setAiLoading] = useState(false);
   const { setTheme, theme } = useTheme();
   const [isMobile, setIsMobile] = useState(false);
-  const [currentSuggestion, setCurrentSuggestion] = useState(0);
+  const isMobileRef = useRef(isMobile);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastAskedRef = useRef<string>("");
+
+  useEffect(() => {
+    isMobileRef.current = isMobile;
+  }, [isMobile]);
 
   const projectsData = [
     {
@@ -96,21 +89,52 @@ const CommandPalette = () => {
     }
   ];
 
-  const handleAISearch = async (query: string) => {
-    if (!query.trim() || isHardcodedQuery(query)) {
+  const handleAISearch = async (query: string, immediate = false) => {
+    const trimmed = query.trim();
+    if (!trimmed || (!immediate && isHardcodedQuery(trimmed))) {
       setAiResponse(null);
+      setAiResponseQuery("");
       return;
     }
 
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+
+    if (!immediate && trimmed === lastAskedRef.current && (aiLoading || aiResponseQuery === trimmed)) {
+      return;
+    }
+
+    lastAskedRef.current = trimmed;
     setAiLoading(true);
     try {
-      const queryAI = await loadQueryAI();
-      const response = await queryAI(query);
+      const response = await queryAI(trimmed);
       setAiResponse(response);
-    } catch (error) {
+      setAiResponseQuery(trimmed);
+    } catch {
       setAiResponse("Unable to process query.");
+      setAiResponseQuery(trimmed);
     } finally {
       setAiLoading(false);
+    }
+  };
+
+  const handlePromptSelect = (prompt: string) => {
+    lastAskedRef.current = prompt.trim();
+    setSearchQuery(prompt);
+    void handleAISearch(prompt, true);
+  };
+
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && searchQuery.trim() && !isHardcodedQuery(searchQuery)) {
+      const selectedItem = document.querySelector(
+        '[cmdk-item][data-selected="true"], [cmdk-item][aria-selected="true"]'
+      );
+      if (!selectedItem) {
+        e.preventDefault();
+        void handleAISearch(searchQuery, true);
+      }
     }
   };
 
@@ -123,7 +147,6 @@ const CommandPalette = () => {
     if (lowerQuery === "!status gemini" || lowerQuery === "!gemini") {
       const checkAPI = async () => {
         try {
-          const queryAI = await loadQueryAI();
           await queryAI("test");
           setAiResponse("✅ Gemini API is working correctly!");
         } catch (error) {
@@ -146,15 +169,6 @@ const CommandPalette = () => {
 
     return results;
   };
-
-  useEffect(() => {
-    // Rotate AI suggestions every 3 seconds
-    const rotationInterval = setInterval(() => {
-      setCurrentSuggestion((prev) => (prev + 1) % aiSuggestions.length);
-    }, 3000);
-
-    return () => clearInterval(rotationInterval);
-  }, []);
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -182,28 +196,47 @@ const CommandPalette = () => {
     }
   }, [open, isMobile]);
 
+  const fuzzySearchRef = useRef(fuzzySearch);
+  fuzzySearchRef.current = fuzzySearch;
+
+  const handleAISearchRef = useRef(handleAISearch);
+  handleAISearchRef.current = handleAISearch;
+
   useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+
     // Immediate fuzzy search (no debounce - instant results)
-    if (searchQuery.trim()) {
-      const results = fuzzySearch(searchQuery);
+    if (trimmed) {
+      const results = fuzzySearchRef.current(searchQuery);
       setSearchResults(results);
     } else {
       setSearchResults([]);
       setAiResponse(null);
+      setAiResponseQuery("");
+      lastAskedRef.current = "";
       return;
     }
 
-    // Debounced AI search (300ms delay - reduces API calls)
-    const delay = isMobile ? 2000 : 1500;
-    const timer = setTimeout(() => {
-      handleAISearch(searchQuery);
+    if (trimmed === lastAskedRef.current) {
+      return;
+    }
+
+    // Debounced AI search
+    const delay = isMobileRef.current ? 1200 : 900;
+    debounceTimerRef.current = setTimeout(() => {
+      void handleAISearchRef.current(trimmed);
     }, delay);
 
-    // Cleanup: cancel previous timer if user types again
     return () => {
-      clearTimeout(timer);
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
+      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchQuery]);
 
   const handleNavigation = (href: string) => {
@@ -225,27 +258,62 @@ const CommandPalette = () => {
     };
   }, []);
 
+  const trimmedQuery = searchQuery.trim();
+  const canAskAI = Boolean(trimmedQuery) && !isHardcodedQuery(trimmedQuery);
+  const showAskTrigger =
+    canAskAI && !aiLoading && (!aiResponse || aiResponseQuery !== trimmedQuery);
+
   const commandContent = (
     <>
-      <CommandInput 
-        placeholder={isMobile ? "Ask AI about my skills..." : "Type any question for AI (e.g. 'What are your core skills?')..."}
+      <CommandInput
+        placeholder="Type a question about Aditya to ask AI for it..."
         value={searchQuery}
         onValueChange={setSearchQuery}
+        onKeyDown={handleInputKeyDown}
+        endAdornment={
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 mr-8 rounded-full border border-blue-500/25 bg-blue-500/10 text-[11px] font-mono font-medium text-blue-500 dark:text-blue-400 whitespace-nowrap select-none">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+            Ask AI &middot; &crarr;
+          </span>
+        }
       />
-      <CommandList className={isMobile ? "max-h-none flex-1 overflow-y-auto" : undefined}>
-        {!aiResponse && !aiLoading && <CommandEmpty>
-          {searchQuery ? "Searching..." : "Start typing to search or ask anything..."}
-        </CommandEmpty>}
+      <CommandList className={isMobile ? "max-h-none flex-1 overflow-y-auto" : "max-h-[380px]"}>
+        {!aiResponse && !aiLoading && !canAskAI && (
+          <CommandEmpty>
+            {trimmedQuery ? "No matching commands." : "Type a question about Aditya or pick an option below."}
+          </CommandEmpty>
+        )}
 
-        {/* AI Response Section - Shown Immediately */}
-        {searchQuery && !isHardcodedQuery(searchQuery) && (
+        {/* Immediate interactive Ask row while typing or before hitting Enter */}
+        {showAskTrigger && (
+          <div className="border-b border-border/50">
+            <button
+              type="button"
+              onClick={() => void handleAISearch(trimmedQuery, true)}
+              className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left text-sm bg-muted/35 hover:bg-muted/70 transition-colors"
+            >
+              <span className="flex items-center gap-2 min-w-0 text-foreground">
+                <MessageSquareText className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="truncate">
+                  Ask about <span className="font-medium">&ldquo;{trimmedQuery}&rdquo;</span>
+                </span>
+              </span>
+              <kbd className="shrink-0 text-[11px] font-mono text-muted-foreground bg-background px-1.5 py-0.5 rounded border border-border/70">
+                Enter &crarr;
+              </kbd>
+            </button>
+          </div>
+        )}
+
+        {/* AI Response Section */}
+        {canAskAI && (
           <>
             {aiLoading && (
               <>
                 <div className="px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <Loader className="h-4 w-4 animate-spin" />
-                    <span className="text-sm text-muted-foreground">Thinking...</span>
+                    <Loader className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
+                    <span className="text-xs font-mono text-muted-foreground">Answering from portfolio...</span>
                   </div>
                 </div>
                 <CommandSeparator />
@@ -253,16 +321,16 @@ const CommandPalette = () => {
             )}
             {aiResponse && aiResponse.trim() && (
               <>
-                <div className="px-4 py-3">
-                  <div className="text-xs font-semibold text-muted-foreground mb-2">🤖 AI ASSISTANT</div>
-                  <div className="flex items-start gap-3">
-                    <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0 text-blue-500" />
-                        <p className="text-sm text-foreground leading-relaxed flex-1 whitespace-pre-wrap break-words">{aiResponse}</p>
-                        {/* aria-live region for screen readers on mobile */}
-                        {isMobile && (
-                          <div className="sr-only" aria-live="polite">AI response: {aiResponse}</div>
-                        )}
+                <div className="px-3 py-2.5 mx-2 my-2 rounded-lg bg-muted/40 border border-border/60">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">
+                    From Aditya&apos;s Profile
                   </div>
+                  <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap break-words">
+                    {aiResponse}
+                  </p>
+                  {isMobile && (
+                    <div className="sr-only" aria-live="polite">Answer: {aiResponse}</div>
+                  )}
                 </div>
                 <CommandSeparator />
               </>
@@ -294,45 +362,24 @@ const CommandPalette = () => {
           </>
         )}
 
-        <CommandGroup heading="Suggestions">
-          <CommandItem 
-            onSelect={() => setSearchQuery(aiSuggestions[currentSuggestion])}
-            className="group"
-          >
-            <Sparkles className="mr-2 h-4 w-4 text-foreground transition-colors" />
-            <div className="suggestion-flip-container overflow-hidden">
-              <span 
-                key={currentSuggestion}
-                className="text-foreground transition-colors inline-block animate-flip-text"
-              >
-                {aiSuggestions[currentSuggestion]}...
-              </span>
-            </div>
-          </CommandItem>
+        <CommandGroup heading="Ask about Aditya">
+          {askPrompts.map((prompt) => (
+            <CommandItem
+              key={prompt}
+              onSelect={() => handlePromptSelect(prompt)}
+              className="justify-between gap-3"
+            >
+              <div className="flex items-center min-w-0">
+                <MessageSquareText className="mr-2 h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="truncate">{prompt}</span>
+              </div>
+              <span className="text-[11px] font-mono text-muted-foreground shrink-0">Ask</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandSeparator />
 
-          <style>{`
-            @keyframes flipIn {
-              0% {
-                transform: rotateX(90deg);
-                opacity: 0;
-              }
-              100% {
-                transform: rotateX(0deg);
-                opacity: 1;
-              }
-            }
-
-            .animate-flip-text {
-              animation: flipIn 0.6s ease-out;
-              transform-origin: top;
-            }
-
-            .suggestion-flip-container {
-              line-height: 1.2;
-              min-height: 1.2em;
-            }
-          `}</style>
-
+        <CommandGroup heading="Navigation">
           <CommandItem onSelect={() => {
             setTheme(theme === "dark" ? "light" : "dark");
             setOpen(false);

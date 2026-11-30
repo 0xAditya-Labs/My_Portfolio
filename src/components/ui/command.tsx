@@ -47,7 +47,7 @@ const CommandDialog = ({ children, onOpenChange, searchValue, onClear, ...props 
             }
           }}
           aria-label="Close"
-          className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+          className="absolute right-3.5 top-3.5 sm:top-4 w-7 h-7 rounded-md opacity-70 hover:opacity-100 hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-ring"
         >
           <X className="h-4 w-4" />
           <span className="sr-only">Close</span>
@@ -57,20 +57,29 @@ const CommandDialog = ({ children, onOpenChange, searchValue, onClear, ...props 
   );
 };
 
+interface CommandInputProps
+  extends React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {
+  endAdornment?: React.ReactNode;
+}
+
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
->(({ className, ...props }, ref) => (
-  <div className="flex items-center border-b px-3" cmdk-input-wrapper="" onClick={(e) => e.stopPropagation()}>
-    <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+  CommandInputProps
+>(({ className, endAdornment, ...props }, ref) => (
+  <div className="flex items-center border-b border-border/70 bg-gradient-to-b from-background to-muted/10 px-4 h-13 sm:h-14 transition-colors" cmdk-input-wrapper="" onClick={(e) => e.stopPropagation()}>
+    <div className="relative mr-3 flex items-center justify-center shrink-0">
+      <Search className="h-4 w-4 text-muted-foreground/70" />
+      <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+    </div>
     <CommandPrimitive.Input
       ref={ref}
       className={cn(
-        "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-full w-full rounded-md bg-transparent py-3 pr-8 sm:pr-3 text-sm sm:text-[14.5px] font-normal outline-none placeholder:text-muted-foreground/70 disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
     />
+    {endAdornment}
   </div>
 ));
 

@@ -125,12 +125,27 @@ const About = () => {
               </div>
 
               <p className="text-sm md:text-base">
-                Obsessed with algorithmic rigor: solved over <span className="font-semibold text-foreground">{stats.totalSolved} DSA problems</span>, achieving <strong className="text-foreground font-semibold">{stats.lcTitle} on LeetCode</strong> ({stats.lcPeak} peak, Top {stats.lcTop}%ile), <strong className="text-foreground font-bold">Codeforces {stats.cfRank}</strong> ({stats.cfPeak} peak), and <strong className="text-foreground font-semibold">CodeChef {stats.ccStars}</strong>. Qualified for <strong className="text-foreground font-semibold">Meta Hacker Cup Round 2</strong> and twice a national <strong className="text-foreground font-semibold">Flipkart GRiD Semi-Finalist</strong> (Top 0.5% of 170k+).
+                <strong className="text-foreground font-semibold">{stats.lcTitle} on LeetCode</strong> ({stats.lcPeak} peak · Top {stats.lcTop}%ile), <strong className="text-foreground font-semibold">Codeforces {stats.cfRank}</strong> ({stats.cfPeak}), <strong className="text-foreground font-semibold">CodeChef {stats.ccStars}</strong> — {stats.totalSolved} problems solved across platforms. Meta Hacker Cup Round 2 qualifier · Flipkart GRiD Semi-Finalist (Top 0.5% of 170k+).
               </p>
 
               <p className="text-sm md:text-base">
                 Official reference contributor to <strong className="text-foreground font-semibold">XERJ Corpus Hub</strong> (&gt;19k stars), and <strong className="text-foreground font-semibold">GDG CP Lead</strong> at NIT Jalandhar — authored 35 contest problems and mentored 70+ juniors in advanced DSA.
               </p>
+            </div>
+
+            {/* Minimal Underneath Cue */}
+            <div className="pt-4">
+              <a
+                href="#timeline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('timeline')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors group cursor-pointer"
+              >
+                <span>Where the numbers came from</span>
+                <span className="transition-transform group-hover:translate-y-0.5">↓</span>
+              </a>
             </div>
 
           </div>
@@ -146,7 +161,7 @@ const About = () => {
                 "Languages": skills.languages,
                 "Frameworks": skills.frameworks,
                 "Databases": skills.databases,
-                "AI / ML": skills.ai,
+                "GenAI / ML": skills.ai,
                 "Core CS": skills.core,
                 "Tools": skills.tools,
               }).map(([category, items]) => (
