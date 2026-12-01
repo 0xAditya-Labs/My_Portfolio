@@ -75,25 +75,25 @@ const Hero = () => {
 
       <div className="max-w-7xl mx-auto w-full h-full px-5 sm:px-6 flex-1 min-h-0 flex flex-col justify-between relative z-10">
         {/* ================= MOBILE & PORTRAIT TABLET STAGE ================= */}
-        <div className={`hero-mobile-stage flex-col justify-between flex-1 min-h-0 pt-2 sm:pt-4 ${heroVisible ? "scroll-animate" : ""}`}>
-          {/* Top Identity & Actions (Left-aligned editorial rhythm matching desktop) */}
+        <div className={`hero-mobile-stage flex-col justify-between flex-1 min-h-0 pt-5 sm:pt-7 ${heroVisible ? "scroll-animate" : ""}`}>
+          {/* Top Identity & Actions (Generous vertical breathing room, never squashed) */}
           <div className="w-full max-w-2xl mx-auto flex flex-col items-start shrink-0">
             <h1 className="tracking-tight leading-none">
-              <span className="block text-lg sm:text-2xl md:text-3xl font-medium text-muted-foreground mb-1 sm:mb-1.5">
+              <span className="block text-xl sm:text-2xl md:text-3xl font-medium text-muted-foreground mb-1.5 sm:mb-2">
                 Hi, I&apos;m
               </span>
-              <span className="block text-[2.35rem] sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-foreground">
+              <span className="block text-[2.45rem] sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-foreground">
                 Aditya Chauhan
               </span>
             </h1>
 
-            <div className="mt-3 sm:mt-4 pl-3 border-l-2 border-foreground/70">
+            <div className="mt-4 sm:mt-5 pl-3 border-l-2 border-foreground/70">
               <p className="font-backend text-xs sm:text-sm md:text-base font-semibold uppercase tracking-[0.14em] text-foreground/85">
                 A Software Engineer
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-3.5 sm:pt-5">
+            <div className="flex flex-wrap items-center gap-2.5 pt-5 sm:pt-6">
               <Button
                 size="sm"
                 className="rounded-full gap-1.5 px-5 h-9 sm:h-10 text-xs sm:text-sm font-semibold btn-premium-shine shadow-sm cursor-pointer"
@@ -124,8 +124,8 @@ const Hero = () => {
               </Button>
             </div>
 
-            {/* Compact Focus Line on Taller Phones / Tablets (hidden automatically when screen height is short) */}
-            <div className="hidden [@media(min-height:760px)]:flex flex-wrap items-center gap-x-2 gap-y-1 mt-4 pt-3 border-t border-border/60 w-full text-[11px] sm:text-xs font-mono text-muted-foreground">
+            {/* Compact Focus Line on Taller Phones / Tablets */}
+            <div className="hidden [@media(min-height:760px)]:flex flex-wrap items-center gap-x-2 gap-y-1 mt-5 pt-3.5 border-t border-border/60 w-full text-[11px] sm:text-xs font-mono text-muted-foreground">
               <span className="font-semibold text-foreground uppercase tracking-wider">Distributed Systems</span>
               <span className="text-border">&middot;</span>
               <span>Backend</span>
@@ -144,7 +144,7 @@ const Hero = () => {
           <div className="relative flex items-end justify-center w-full flex-1 min-h-0 pt-2 overflow-hidden">
             {/* Local Overhead Studio Key Light strictly behind portrait */}
             <div
-              className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[420px] h-full z-0 opacity-0 dark:opacity-100"
+              className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[340px] sm:w-[440px] h-full z-0 opacity-0 dark:opacity-100"
               style={{
                 background:
                   "radial-gradient(ellipse 56% 72% at 50% 0%, rgba(255,255,255,0.16) 0%, rgba(226,232,240,0.05) 46%, transparent 82%)",
@@ -173,7 +173,7 @@ const Hero = () => {
               fetchPriority="high"
               loading="eager"
               decoding="async"
-              className="relative z-10 h-full max-h-[480px] sm:max-h-[540px] w-auto max-w-none object-contain object-bottom scale-[1.06] origin-bottom select-none pointer-events-none drop-shadow-[6px_14px_20px_rgba(15,23,42,0.18)] dark:drop-shadow-[6px_16px_24px_rgba(0,0,0,0.82)]"
+              className="relative z-10 h-full max-h-[580px] sm:max-h-[620px] w-auto max-w-none object-contain object-bottom scale-[1.15] origin-bottom select-none pointer-events-none drop-shadow-[6px_14px_20px_rgba(15,23,42,0.18)] dark:drop-shadow-[6px_16px_24px_rgba(0,0,0,0.82)]"
             />
 
             {/* Bare Mouse + Scroll to explore more cleanly below */}
