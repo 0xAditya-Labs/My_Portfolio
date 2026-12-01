@@ -44,6 +44,16 @@ const OpenSource = () => {
                       |
                     </span>
 
+                    <a
+                      href="https://github.com/PostHog/posthog.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center gap-1.5 hover:bg-amber-500/20 transition-colors"
+                    >
+                      <Star className="w-3.5 h-3.5 fill-current" />
+                      ★ 1.2k+ Stars
+                    </a>
+
                     <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center gap-1.5">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       Issue #23106 &middot; Triaged
@@ -58,21 +68,21 @@ const OpenSource = () => {
                       PostHog / posthog.com
                     </h3>
                     <span className="text-xs text-muted-foreground">
-                      &bull; Handbook Globe Diagnosis
+                      &bull; Product Analytics Unicorn (Official Web &amp; Handbook Repo)
                     </span>
                   </div>
 
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Diagnosed why the <code className="text-xs bg-muted/80 px-1.5 py-0.5 rounded text-foreground font-mono">&lt;CountriesWeHireIn /&gt;</code> amCharts 5 globe lost tooltips and stuttered under Brave Shields: canvas anti-fingerprinting (&ldquo;farbling&rdquo;) perturbs <code className="text-xs bg-muted/80 px-1.5 py-0.5 rounded text-foreground font-mono">ctx.getImageData()</code> RGB readbacks, breaking exact-color hit-testing (<span className="font-mono text-foreground font-medium">amcharts5#908</span>). Opened <span className="font-mono text-foreground font-medium">PR #22200</span> with screen-recorded repros and diagnosis; maintainer <span className="font-mono text-foreground font-medium">@brittanyjoiner15</span> verified the bug and created <strong className="text-foreground font-semibold">Issue #23106</strong> (triaging an upgrade from pinned <code className="text-xs bg-muted/80 px-1 py-0.5 rounded text-foreground font-mono">5.13.6</code> to <code className="text-xs bg-muted/80 px-1.5 py-0.5 rounded text-foreground font-mono">5.21.0+</code> vs. an <code className="text-xs bg-muted/80 px-1 py-0.5 rounded text-foreground font-mono">rgba()</code> lookup fallback).
+                    Tracked down a production bug on <strong className="text-foreground font-semibold">PostHog&rsquo;s</strong> interactive hiring globe where hover tooltips disappeared and dragging stuttered in Brave Browser. Traced it to Brave&rsquo;s canvas privacy noise slightly shifting pixel RGB values, breaking how the map detects hovered countries. Opened <span className="font-mono text-foreground font-medium">PR #22200</span> with screen-recorded repros and root-cause analysis; maintainer <span className="font-mono text-foreground font-medium">@brittanyjoiner15</span> confirmed the bug and opened <strong className="text-foreground font-semibold">Issue #23106</strong> (crediting <span className="font-mono text-foreground font-medium">@0xAditya-Labs</span>) to finalize the fix for their pinned dependency.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap gap-2 pt-1">
                   {[
-                    "Brave Shields",
-                    "Canvas Farbling",
+                    "PostHog",
+                    "Root-Cause Debugging",
+                    "Browser Privacy",
                     "amCharts 5",
-                    "Root-Cause Diagnosis",
                     "TypeScript",
                   ].map((tag) => (
                     <span
@@ -113,7 +123,7 @@ const OpenSource = () => {
           <Card className="w-full flex flex-col rounded-2xl sm:rounded-3xl border border-border/60 bg-card shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
             <CardContent className="p-6 sm:p-8 flex flex-col flex-1 justify-between space-y-5">
               <div className="space-y-5">
-                {/* ── Header: Contribution #02 distinctly separated from Star and Verified pills ── */}
+                {/* ── Header: Contribution #02 distinctly separated from Star pill ── */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/40">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     {/* Contribution #02 Tag - Distinctly highlighted & separated */}
@@ -126,7 +136,7 @@ const OpenSource = () => {
                       |
                     </span>
 
-                    {/* Supporting pills */}
+                    {/* Supporting pill */}
                     <a
                       href="https://github.com/xerj-org/xerj"
                       target="_blank"
@@ -136,11 +146,6 @@ const OpenSource = () => {
                       <Star className="w-3.5 h-3.5 fill-current" />
                       ★ &gt; 19,000 Stars
                     </a>
-
-                    <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      Verified Reference
-                    </span>
                   </div>
 
                   {/* Live Official Contributor Badge */}

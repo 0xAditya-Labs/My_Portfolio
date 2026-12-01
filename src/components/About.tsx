@@ -123,11 +123,7 @@ const About = () => {
               </p>
 
               <p className="text-sm md:text-base">
-                Reference contributor to xerj-org/xerj (19k★), PostHog/posthog.com bug triage (#23106), and GDG CP Lead at NIT Jalandhar — authored 35 contest problems and mentored 70+ juniors.
-              </p>
-
-              <p className="text-sm md:text-base">
-                <span className="text-foreground font-medium">adityac.codes</span> itself runs a first-party PostHog reverse proxy (via Vercel rewrites) so privacy browsers retain telemetry &amp; Session Replays—using real playback to remove non-passive wheel scroll-jacking, tighten Hero above-the-fold spacing, and self-host SF Pro display fonts.
+                Reference contributor to xerj-org/xerj (19k★), open-source contributor on PostHog/posthog.com (1.2k★), and GDG CP Lead at NIT Jalandhar — authored 35 contest problems and mentored 70+ juniors.
               </p>
             </div>
 

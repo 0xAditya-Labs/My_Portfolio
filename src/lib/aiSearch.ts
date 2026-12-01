@@ -67,10 +67,8 @@ COMPETITIVE PROGRAMMING & ACHIEVEMENTS:
 - Hackmol: Organized Hackmol hackathon at NIT Jalandhar.
 - Sports: Winner, Inter-School Badminton Competition.
 OPEN SOURCE:
-- PostHog / posthog.com (Maintainer Triaged — Issue #23106, PR #22200 closed into issue): Diagnosed why the handbook <CountriesWeHireIn /> amCharts 5 globe lost hover tooltips and stuttered under Brave Shields (canvas farbling perturbing ctx.getImageData() RGB readbacks and breaking exact-color hit-testing, amcharts5#908). Maintainer @brittanyjoiner15 verified the bug and opened Issue #23106 (https://github.com/PostHog/posthog.com/issues/23106) crediting @0xAditya-Labs.
+- PostHog / posthog.com (1.2k+ GitHub stars, Maintainer Triaged — Issue #23106): Tracked down a bug on PostHog's hiring globe where hover tooltips disappeared and dragging stuttered in Brave Browser due to canvas privacy noise shifting pixel RGB values and breaking amCharts hit-testing. Opened PR #22200 with screen recordings and root-cause analysis; maintainer @brittanyjoiner15 verified the bug and filed Issue #23106 (https://github.com/PostHog/posthog.com/issues/23106) crediting @0xAditya-Labs.
 - Official Reference Contributor to XERJ Corpus Hub (xerj-org/xerj, >19,000 GitHub stars): curated TypeScript & 3D canvas patterns from 0xAditya-Labs/My_Portfolio (commit 4c18ca9098) into the global MCP/agent memory index (profile: https://hub.xerj.org/contributors/0xAditya-Labs).
-PORTFOLIO TELEMETRY & UX:
-- adityac.codes runs a first-party PostHog reverse proxy via Vercel rewrites (/status-of-user-response/* -> us.i.posthog.com & us-assets.i.posthog.com) so privacy browsers don't silently drop analytics or Session Replays; real Session Replay insights guided removing non-passive wheel scroll-jacking in Timeline, tightening above-the-fold Hero spacing, and self-hosting SF Pro display typography.
 ADDITIONAL INFORMATION:
 Languages: English, Hindi, Punjabi
 Availability: Open to full-time software engineering and applied AI roles starting mid-2027, and open to internship/collaboration opportunities before then.
