@@ -13,7 +13,7 @@ const breadthPillars: BreadthPillar[] = [
   {
     id: "backend",
     label: "Backend",
-    proof: "Backend · Sharded caching · 35ms p95",
+    proof: "Backend · Redis Pub/Sub · 35ms p95",
   },
   {
     id: "genai",
@@ -36,8 +36,6 @@ const breadthPillars: BreadthPillar[] = [
     proof: "CP · 1,500+ solved · LC Knight",
   },
 ];
-
-const DEFAULT_BASE_PROOF = "Concurrency · Fault tolerance · Scale";
 
 const Hero = () => {
   const { ref: heroRef, isVisible: heroVisible } = useScrollAnimation();
@@ -64,11 +62,12 @@ const Hero = () => {
         }}
         aria-hidden="true"
       />
+      {/* Light Mode: crisp cool slate-cobalt studio aura for sharp separation on white canvas */}
       <div
-        className="hero-desktop-stage pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[740px] h-[88%] z-0 dark:opacity-0"
+        className="hero-desktop-stage pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 w-[720px] h-[92%] z-0 dark:opacity-0 blur-2xl"
         style={{
           background:
-            "radial-gradient(ellipse 36% 78% at 50% 6%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.65) 40%, rgba(15,23,42,0.045) 68%, transparent 90%)",
+            "radial-gradient(ellipse 46% 58% at 50% 48%, rgba(59,130,246,0.16) 0%, rgba(100,116,139,0.14) 44%, rgba(148,163,184,0.06) 66%, transparent 86%)",
         }}
         aria-hidden="true"
       />
@@ -126,7 +125,7 @@ const Hero = () => {
 
             {/* Compact Focus Line on Taller Phones / Tablets */}
             <div className="hidden [@media(min-height:760px)]:flex flex-wrap items-center gap-x-2 gap-y-1 mt-5 pt-3.5 border-t border-border/60 w-full text-[11px] sm:text-xs font-mono text-muted-foreground">
-              <span className="font-semibold text-foreground uppercase tracking-wider">Distributed Systems</span>
+              <span className="font-semibold text-foreground uppercase tracking-wider">Computer Fundamentals</span>
               <span className="text-border">&middot;</span>
               <span>Backend</span>
               <span className="text-border">&middot;</span>
@@ -153,10 +152,10 @@ const Hero = () => {
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[380px] sm:w-[480px] h-full z-0 dark:opacity-0"
+              className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 w-[420px] sm:w-[540px] h-full z-0 dark:opacity-0 blur-2xl"
               style={{
                 background:
-                  "radial-gradient(ellipse 36% 78% at 50% 6%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.65) 40%, rgba(15,23,42,0.04) 68%, transparent 90%)",
+                  "radial-gradient(ellipse 48% 60% at 50% 50%, rgba(59,130,246,0.16) 0%, rgba(100,116,139,0.14) 44%, rgba(148,163,184,0.06) 66%, transparent 86%)",
               }}
               aria-hidden="true"
             />
@@ -341,20 +340,16 @@ const Hero = () => {
 
                 <div
                   onClick={() => setActivePillar(null)}
-                  className="w-[92%] sm:w-[88%] rounded-2xl border border-blue-500/35 dark:border-blue-400/30 bg-card/90 dark:bg-white/[0.04] px-5 py-4 sm:py-5 text-center shadow-sm hover:border-blue-500/60 transition-colors cursor-default"
+                  className="w-[92%] sm:w-[88%] min-h-[72px] rounded-2xl border border-blue-500/35 dark:border-blue-400/30 bg-card/90 dark:bg-white/[0.04] px-5 py-4 text-center shadow-sm hover:border-blue-500/60 transition-all duration-200 cursor-default flex flex-col items-center justify-center"
                 >
-                  <div className="inline-flex items-center gap-1.5 mb-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                    <span className="text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400 font-semibold">
-                      Foundation &amp; Depth
-                    </span>
-                  </div>
-                  <p className="text-base sm:text-lg xl:text-xl font-extrabold tracking-tight text-foreground uppercase">
-                    Distributed Systems
+                  <p className="text-base sm:text-lg xl:text-xl font-extrabold tracking-tight text-foreground">
+                    Computer Fundamentals
                   </p>
-                  <p className="text-[11px] sm:text-xs font-mono text-muted-foreground mt-1 truncate">
-                    {selectedPillar ? selectedPillar.proof : DEFAULT_BASE_PROOF}
-                  </p>
+                  {selectedPillar && (
+                    <p className="text-[11px] sm:text-xs font-mono text-muted-foreground mt-1.5 truncate max-w-full animate-in fade-in duration-150">
+                      {selectedPillar.proof}
+                    </p>
+                  )}
                 </div>
 
                 <div
