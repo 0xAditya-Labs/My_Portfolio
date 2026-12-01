@@ -12,14 +12,14 @@ Discord: adityachauhan0703
 Portfolio: adityac.codes
 EDUCATION & ACADEMICS:
 1. Dr. B.R. Ambedkar National Institute of Technology Jalandhar (Aug 2023 – Jun 2027)
-   Bachelor of Technology in Computer Science and Engineering | CGPA: 8.56 / 10.0 (Top 4%ile)
+   Bachelor of Technology in Computer Science and Engineering | CGPA: 8.56 / 10.0 (Top 4%)
 2. DAV Public School, BRS Nagar, Ludhiana (Jul 2022 – Jun 2023)
    Class XII, CBSE: 94%
 3. DAV Public School, BRS Nagar, Ludhiana
    Class X, CBSE: 92%
 4. Competitive Exams: JEE Main & Advanced (AIR 12,000)
 PROFESSIONAL SUMMARY:
-Aditya Chauhan is a final-year Computer Science Engineering student at NIT Jalandhar (CGPA 8.56, Top 4%ile). He recently completed a Software Engineering Internship at Accenture building GenAI and RAG-based systems. Currently, he is building scalable projects targeting real users, enjoying competitive programming, and actively exploring his next opportunity. He specializes in high-performance concurrent systems, applied AI, and full-stack web development, with a strong competitive programming background (Specialist on Codeforces, Knight on LeetCode, 3-star on CodeChef).
+Aditya Chauhan is a final-year Computer Science Engineering student at NIT Jalandhar (CGPA 8.56, Top 4%). He recently completed a Software Engineering Internship at Accenture building GenAI and RAG-based systems. Currently, he is building scalable projects targeting real users, enjoying competitive programming, and actively exploring his next opportunity. He specializes in high-performance concurrent systems, applied AI, and full-stack web development, with a strong competitive programming background (Specialist on Codeforces, Knight on LeetCode, 3-star on CodeChef).
 WORK EXPERIENCE:
 1. Software Development Engineer Intern — Accenture, Bengaluru (Jun 2026 – Jul 2026)
    - Built an internal LangGraph ReAct agent prototype with a FastAPI backend to benchmark retrieval performance.

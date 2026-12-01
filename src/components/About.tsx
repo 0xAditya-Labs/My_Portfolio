@@ -108,7 +108,7 @@ const About = () => {
 
             <div className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p>
-                Final-year CSE at <strong className="text-foreground font-semibold">NIT Jalandhar</strong> (<span className="font-semibold text-foreground">CGPA 8.56, Top 4%ile</span>). I love how computers work under the hood—<strong className="text-foreground font-semibold">operating systems, concurrency, memory, and networking</strong>.
+                Final-year CSE at <strong className="text-foreground font-semibold">NIT Jalandhar</strong> (<span className="font-semibold text-foreground">CGPA 8.56, Top 4%</span>). I love how computers work under the hood—<strong className="text-foreground font-semibold">operating systems, concurrency, memory, and networking</strong>.
               </p>
 
               <p>
@@ -129,7 +129,7 @@ const About = () => {
               </div>
 
               <p className="text-sm md:text-base">
-                <strong className="text-foreground font-semibold">{stats.lcTitle} on LeetCode</strong> ({stats.lcPeak} peak · Top {stats.lcTop}%ile), <strong className="text-foreground font-semibold">Codeforces {stats.cfRank}</strong> ({stats.cfPeak}), <strong className="text-foreground font-semibold">CodeChef {stats.ccStars}</strong> — {stats.totalSolved} problems solved across platforms. Meta Hacker Cup Round 2 qualifier · Flipkart GRiD Semi-Finalist (Top 0.5% of 170k+).
+                <strong className="text-foreground font-semibold">{stats.lcTitle} on LeetCode</strong> ({stats.lcPeak} peak · Top {stats.lcTop}%), <strong className="text-foreground font-semibold">Codeforces {stats.cfRank}</strong> ({stats.cfPeak}), <strong className="text-foreground font-semibold">CodeChef {stats.ccStars}</strong> — {stats.totalSolved} problems solved across platforms. Meta Hacker Cup Round 2 qualifier · Flipkart GRiD Semi-Finalist (Top 0.5% of 170k+).
               </p>
 
               <p className="text-sm md:text-base">

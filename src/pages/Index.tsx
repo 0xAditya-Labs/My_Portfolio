@@ -81,7 +81,7 @@ const Index = () => {
     return (
       <div className="bg-background min-h-screen">
         <Navbar />
-        <div className="min-h-[100svh] flex flex-col justify-between">
+        <div className="min-h-[100svh] lg:h-[100svh] flex flex-col justify-between overflow-x-hidden lg:overflow-hidden">
           <Hero />
           <TechStackScroller />
         </div>
@@ -134,7 +134,7 @@ const Index = () => {
         style={{ marginBottom: footerHeight }}
       >
         <Navbar />
-        <div className="min-h-[100svh] flex flex-col justify-between">
+        <div className="min-h-[100svh] lg:h-[100svh] flex flex-col justify-between overflow-x-hidden lg:overflow-hidden">
           <Hero />
           <TechStackScroller />
         </div>

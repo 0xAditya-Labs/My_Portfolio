@@ -1,5 +1,5 @@
 # Aditya Chauhan — adityac.codes
-Full Stack Developer and AI Engineer. Final year B.Tech CSE student at Dr. B.R. Ambedkar National Institute of Technology (NIT Jalandhar), maintaining a CGPA of 8.56 (Top 4%ile).
+Full Stack Developer and AI Engineer. Final year B.Tech CSE student at Dr. B.R. Ambedkar National Institute of Technology (NIT Jalandhar), maintaining a CGPA of 8.56 (Top 4%).
 
 ## About
 I build high-performance, concurrent systems and production-grade AI applications. I genuinely enjoy reasoning through concurrency, system design, and OS internals — not just building on top of them.
@@ -28,7 +28,7 @@ Tools: Git, GitHub, Postman, REST APIs, WebSockets, JWT
 ## Education
 Dr. B.R. Ambedkar National Institute of Technology, Jalandhar
 B.Tech, Computer Science and Engineering (2022-2026)
-CGPA: 8.56 (Top 4%ile)
+CGPA: 8.56 (Top 4%)
 
 ## Links
 Website: https://adityac.codes
