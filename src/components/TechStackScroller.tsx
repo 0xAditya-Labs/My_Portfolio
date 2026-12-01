@@ -70,18 +70,18 @@ const TechStackScroller = () => {
           <button
             type="button"
             onClick={() => handleJump(item.targetId)}
-            className="tech-item group flex flex-col items-start justify-center text-left cursor-pointer select-none transition-opacity duration-300 opacity-85 hover:opacity-100 focus:outline-none"
+            className="tech-item group flex flex-col items-start justify-center text-left cursor-pointer select-none transition-opacity duration-300 opacity-95 hover:opacity-100 focus:outline-none"
           >
-            <span className="text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight text-white/95 whitespace-nowrap group-hover:text-blue-400 transition-colors duration-200 font-mono">
+            <span className="text-sm sm:text-[15px] md:text-base font-bold tracking-tight text-[#f4f4f5] whitespace-nowrap group-hover:text-blue-400 transition-colors duration-200 font-mono">
               {item.metric}
             </span>
-            <span className="text-[10.5px] sm:text-[11px] md:text-xs text-neutral-400 font-normal whitespace-nowrap mt-0.5 tracking-normal">
+            <span className="text-[11px] sm:text-xs md:text-[13px] text-neutral-300/90 font-medium whitespace-nowrap mt-0.5 tracking-normal">
               {item.context}
             </span>
           </button>
 
           {/* Subtle Hairline Divider */}
-          <div className="h-6 sm:h-7 w-px bg-white/10 mx-6 sm:mx-8 md:mx-10 shrink-0 select-none" />
+          <div className="h-7 sm:h-8 w-px bg-white/15 mx-7 sm:mx-9 md:mx-11 shrink-0 select-none" />
         </div>
       ))}
     </div>
@@ -90,7 +90,7 @@ const TechStackScroller = () => {
   return (
     <section
       ref={scrollerRef}
-      className={`shrink-0 py-3.5 sm:py-4 bg-[#0a0b0c] dark:bg-[#070809] border-t border-white/10 dark:border-white/[0.06] overflow-hidden transition-opacity duration-700 ${
+      className={`shrink-0 py-5 sm:py-6 bg-[#0a0b0c] dark:bg-[#070809] border-t border-white/15 dark:border-white/10 overflow-hidden transition-opacity duration-700 ${
         scrollerVisible ? "opacity-100" : "opacity-0"
       }`}
     >

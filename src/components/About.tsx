@@ -85,12 +85,11 @@ const About = () => {
   }, []);
 
   const skills = {
-    languages: ["C++", "Python", "JavaScript", "SQL", "C"],
-    frameworks: ["React.js", "Node.js", "Express.js", "FastAPI", "TailwindCSS", "DaisyUI"],
-    databases: ["MongoDB", "MySQL", "ChromaDB", "Redis"],
-    ai: ["RAG", "LangChain", "LangGraph", "ChromaDB", "Sentence Transformers", "Langfuse", "OpenTelemetry", "Scikit-learn", "SHAP"],
-    core: ["Data Structures & Algorithms", "Low-Level Design", "Concurrency", "Multithreading", "OOPs", "DBMS", "Operating Systems", "Computer Networks"],
-    tools: ["Git", "GitHub", "Postman", "REST APIs", "WebSockets", "Redis", "JWT"]
+    backend: ["Node.js", "Express.js", "FastAPI", "REST APIs", "WebSockets", "JWT", "Redis", "MongoDB", "MySQL", "ChromaDB"],
+    systems: ["C++", "C", "Multithreading", "Concurrency", "POSIX Sockets"],
+    frontend: ["React.js", "HTML", "CSS", "TailwindCSS", "DaisyUI"],
+    genai: ["RAG", "LangChain", "LangGraph", "Sentence Transformers", "Langfuse", "OpenTelemetry"],
+    core: ["Data Structures & Algorithms", "OOPs", "DBMS", "Operating Systems", "Computer Networks", "Low-Level Design"]
   };
 
   return (
@@ -108,32 +107,23 @@ const About = () => {
 
             <div className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p>
-                Final-year CSE at <strong className="text-foreground font-semibold">NIT Jalandhar</strong> (<span className="font-semibold text-foreground">CGPA 8.56, Top 4%</span>). I love how computers work under the hood—<strong className="text-foreground font-semibold">operating systems, concurrency, memory, and networking</strong>.
+                Final-year CSE at NIT Jalandhar (CGPA 8.56, Top 4%). I enjoy learning how software works beneath the surface—operating systems, concurrency, memory, and networking—which lets me pick up new stacks fast and still go deep.
               </p>
 
               <p>
-                Because those fundamentals transfer everywhere, I pick up new tech quickly without staying surface-level—diving deep into whatever stack a system needs to run fast and reliably.
-              </p>
-
-              <p>
-                Recently completed my SDE Internship at <strong className="text-foreground font-semibold">Accenture</strong>, engineering an internal LangGraph ReAct agent with FastAPI and OpenTelemetry that slashed vector retrieval latency by <span className="font-semibold text-foreground">69% (180ms)</span> and cut token usage by <span className="font-semibold text-foreground">34%</span>.
-              </p>
-
-              <div className="space-y-2 pl-4 border-l-2 border-border/80 text-sm md:text-base">
-                <p>
-                  <strong className="text-foreground font-semibold">SwiftCache</strong> — Thread-safe concurrent LRU cache in C++ sustaining <span className="font-semibold text-foreground">160,000+ QPS</span> at p99 &lt; 0.24ms.
-                </p>
-                <p>
-                  <strong className="text-foreground font-semibold">Interlock</strong> — Distributed real-time messaging engine delivering verified <span className="font-semibold text-foreground">35ms p95 latency</span> under saturated cluster load.
-                </p>
-              </div>
-
-              <p className="text-sm md:text-base">
-                <strong className="text-foreground font-semibold">{stats.lcTitle} on LeetCode</strong> ({stats.lcPeak} peak · Top {stats.lcTop}%), <strong className="text-foreground font-semibold">Codeforces {stats.cfRank}</strong> ({stats.cfPeak}), <strong className="text-foreground font-semibold">CodeChef {stats.ccStars}</strong> — {stats.totalSolved} problems solved across platforms. Meta Hacker Cup Round 2 qualifier · Flipkart GRiD Semi-Finalist (Top 0.5% of 170k+).
+                That naturally pulls me toward backend-heavy and distributed systems roles, alongside applied GenAI backed by my SDE internship at Accenture—engineering a LangGraph ReAct agent (FastAPI + OpenTelemetry) that cut retrieval latency by 69% (180ms) and token usage by 34%.
               </p>
 
               <p className="text-sm md:text-base">
-                Official reference contributor to <strong className="text-foreground font-semibold">XERJ Corpus Hub</strong> (&gt;19k stars), and <strong className="text-foreground font-semibold">GDG CP Lead</strong> at NIT Jalandhar — authored 35 contest problems and mentored 70+ juniors in advanced DSA.
+                Recently engineered a concurrent C++ LRU cache sustaining 160,000+ QPS at p99 &lt; 0.24ms, alongside a distributed real-time messaging engine holding 35ms p95 latency under cluster load.
+              </p>
+
+              <p className="text-sm md:text-base">
+                {stats.lcTitle} on LeetCode ({stats.lcPeak} peak · Top {stats.lcTop}%), Codeforces {stats.cfRank} ({stats.cfPeak}), CodeChef {stats.ccStars} — {stats.totalSolved} solved. Meta Hacker Cup Round 2 · Flipkart GRiD Semi-Finalist (Top 0.5% of 170k+).
+              </p>
+
+              <p className="text-sm md:text-base">
+                Reference contributor to xerj-org/xerj (19k★), and GDG CP Lead at NIT Jalandhar — authored 35 contest problems and mentored 70+ juniors.
               </p>
             </div>
 
@@ -162,12 +152,11 @@ const About = () => {
 
             <div className="space-y-6">
               {Object.entries({
-                "Languages": skills.languages,
-                "Frameworks": skills.frameworks,
-                "Databases": skills.databases,
-                "GenAI / ML": skills.ai,
+                "Backend": skills.backend,
+                "Systems": skills.systems,
+                "Frontend": skills.frontend,
+                "GenAI": skills.genai,
                 "Core CS": skills.core,
-                "Tools": skills.tools,
               }).map(([category, items]) => (
                 <div key={category}>
                   <h4 className="text-sm uppercase tracking-wider text-muted-foreground mb-3">

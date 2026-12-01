@@ -789,8 +789,8 @@ function OriginkitBase_HaloSpray({
 
             const ds = k * (clamp(v.dotSize, 50, 200) / 100)
 
-            const pushR = (0.05 + clamp(v.reach, 0, 30) * 0.016) * 1000 * k * (1 + ptr.press)
-            const pushS = clamp(v.strength, 0, 25) * 6 * k * ptr.over
+            const pushR = (0.05 + clamp(v.reach, 0, 60) * 0.018) * 1000 * k * (1 + ptr.press)
+            const pushS = clamp(v.strength, 0, 40) * 6.5 * k * ptr.over
             const nW = TAU / DRIFT_SEC
 
             const flip = v.mirror ? -1 : 1

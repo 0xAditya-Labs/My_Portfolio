@@ -218,8 +218,8 @@ const Footer = () => {
                 {shouldAnimateHalo ? (
                   <HaloSpray
                     background="transparent"
-                    reach={14}
-                    strength={5}
+                    reach={26}
+                    strength={10}
                     dotSize={120}
                     scale={135}
                     showLogo={true}
