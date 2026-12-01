@@ -74,7 +74,7 @@ const TechStackScroller = () => {
   return (
     <section
       ref={scrollerRef}
-      className={`py-6 sm:py-7 lg:py-8 bg-[#0c0d0e] dark:bg-[#070809] border-y border-white/10 dark:border-white/5 overflow-hidden transition-opacity duration-700 ${
+      className={`shrink-0 py-4 sm:py-5 lg:py-5 bg-[#0c0d0e] dark:bg-[#070809] border-y border-white/10 dark:border-white/5 overflow-hidden transition-opacity duration-700 ${
         scrollerVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >

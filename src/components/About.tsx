@@ -108,7 +108,11 @@ const About = () => {
 
             <div className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p>
-                Final-year CSE at <strong className="text-foreground font-semibold">NIT Jalandhar</strong> (<span className="font-semibold text-foreground">CGPA 8.56, Top 4%ile</span>). My focus is on first-principles systems engineering, OS internals, and concurrent architecture.
+                Final-year CSE at <strong className="text-foreground font-semibold">NIT Jalandhar</strong> (<span className="font-semibold text-foreground">CGPA 8.56, Top 4%ile</span>). I love how computers work under the hood—<strong className="text-foreground font-semibold">operating systems, concurrency, memory, and networking</strong>.
+              </p>
+
+              <p>
+                Because those fundamentals transfer everywhere, I pick up new tech quickly without staying surface-level—diving deep into whatever stack a system needs to run fast and reliably.
               </p>
 
               <p>

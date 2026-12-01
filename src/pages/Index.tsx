@@ -81,8 +81,10 @@ const Index = () => {
     return (
       <div className="bg-background min-h-screen">
         <Navbar />
-        <Hero />
-        <TechStackScroller />
+        <div className="min-h-[100svh] flex flex-col justify-between">
+          <Hero />
+          <TechStackScroller />
+        </div>
         
         {/* Section 1: About (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
@@ -132,8 +134,10 @@ const Index = () => {
         style={{ marginBottom: footerHeight }}
       >
         <Navbar />
-        <Hero />
-        <TechStackScroller />
+        <div className="min-h-[100svh] flex flex-col justify-between">
+          <Hero />
+          <TechStackScroller />
+        </div>
         
         {/* Section 1: About (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
