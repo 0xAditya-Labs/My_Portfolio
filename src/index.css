@@ -720,5 +720,51 @@ body.sheet-animating [data-sheet-content] {
   width: 100%;
 }
 
+/* Orientation-aware Home Hero stage responsiveness */
+.home-viewport-lock {
+  height: 100svh;
+  min-height: 580px;
+  max-height: 980px;
+  overflow: hidden;
+}
+
+.hero-mobile-stage {
+  display: flex;
+}
+
+.hero-desktop-stage {
+  display: none;
+}
+
+@media (min-width: 1024px) and (orientation: landscape) {
+  .home-viewport-lock {
+    max-height: 920px;
+  }
+
+  .hero-mobile-stage {
+    display: none;
+  }
+
+  .hero-desktop-stage {
+    display: grid;
+  }
+}
+
+/* Hide desktop T-diagram on very short landscape laptop viewports to protect portrait & CTA spacing */
+@media (max-height: 580px) and (orientation: landscape) {
+  .hero-t-diagram-col {
+    display: none !important;
+  }
+
+  .hero-desktop-left {
+    grid-column: span 7 / span 7;
+  }
+
+  .hero-desktop-center {
+    grid-column: span 5 / span 5;
+  }
+}
+
+
 
 

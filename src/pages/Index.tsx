@@ -81,40 +81,40 @@ const Index = () => {
     return (
       <div className="bg-background min-h-screen">
         <Navbar />
-        <div className="min-h-[100svh] lg:h-[100svh] flex flex-col justify-between overflow-x-hidden lg:overflow-hidden">
+        <div className="home-viewport-lock flex flex-col justify-between overflow-x-hidden">
           <Hero />
           <TechStackScroller />
         </div>
-        
+
         {/* Section 1: About (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
           <About />
         </div>
-        
+
         {/* Section 2: Timeline (Shade 1) */}
         <Timeline />
-        
+
         {/* Section 3: Projects (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
           <Projects />
         </div>
-        
+
         {/* Section 4: CodingDashboard (Shade 1) */}
         <CodingDashboard />
-        
+
         {/* Section 5: OpenSource (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
           <OpenSource />
         </div>
-        
+
         {/* Section 6: FAQ (Shade 1) */}
         <FAQ />
-        
+
         {/* Section 7: AnalogSide (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
           <AnalogSide />
         </div>
-        
+
         {/* Section 8: Contact (Shade 1) */}
         <Contact />
         <Footer />
@@ -124,59 +124,59 @@ const Index = () => {
 
   return (
     <div className="bg-background min-h-screen">
-      
+
       {/* MAIN CONTENT CURTAIN 
         Given z-10 and a solid background to cover the footer.
         The margin-bottom allows you to scroll past the content just enough to reveal the footer.
       */}
-      <main 
+      <main
         className="relative z-10 bg-background shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-b-[2.5rem] sm:rounded-b-[3rem] overflow-hidden"
         style={{ marginBottom: footerHeight }}
       >
         <Navbar />
-        <div className="min-h-[100svh] lg:h-[100svh] flex flex-col justify-between overflow-x-hidden lg:overflow-hidden">
+        <div className="home-viewport-lock flex flex-col justify-between overflow-x-hidden">
           <Hero />
           <TechStackScroller />
         </div>
-        
+
         {/* Section 1: About (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
           <About />
         </div>
-        
+
         {/* Section 2: Timeline (Shade 1) */}
         <Timeline />
-        
+
         {/* Section 3: Projects (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
           <Projects />
         </div>
-        
+
         {/* Section 4: CodingDashboard (Shade 1) */}
         <CodingDashboard />
-        
+
         {/* Section 5: OpenSource (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
           <OpenSource />
         </div>
-        
+
         {/* Section 6: FAQ (Shade 1) */}
         <FAQ />
-        
+
         {/* Section 7: AnalogSide (Shade 2) */}
         <div className="bg-muted/30 dark:bg-card/40 border-y border-border/40 transition-colors duration-300">
           <AnalogSide />
         </div>
-        
+
         {/* Section 8: Contact (Shade 1) */}
         <Contact />
       </main>
-{/* FIXED FOOTER */}
+      {/* FIXED FOOTER */}
       {/* 1. inset-0 and h-full make this wrapper cover the whole screen behind the curtain.
         2. flex & justify-end push the actual footer to the very bottom.
         3. IMPORTANT: Change 'bg-black' to whatever background color class your <Footer /> component uses!
       */}
-      <div 
+      <div
         className="fixed inset-0 w-full h-full z-0 flex flex-col justify-end bg-[#0a0a0a]"
       >
         <div ref={footerCallbackRef} className="w-full">
