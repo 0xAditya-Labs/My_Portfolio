@@ -4,8 +4,8 @@
     "maxRating": 2003,
     "topPercentage": 2.64,
     "contestsCount": 51,
-    "easySolved": 282,
-    "mediumSolved": 458,
+    "easySolved": 281,
+    "mediumSolved": 459,
     "hardSolved": 97,
     "totalSolved": 837,
     "history": [
@@ -762,11 +762,11 @@
     ]
   },
   "codechef": {
-    "currentRating": 1593,
+    "currentRating": 1642,
     "maxRating": 1661,
-    "stars": "★★",
+    "stars": "★★★",
     "maxStars": "★★★",
-    "contestsCount": 12,
+    "contestsCount": 13,
     "totalSolved": 59,
     "history": [
       {
@@ -828,11 +828,16 @@
         "timestamp": 1781654400000,
         "rating": 1593,
         "name": "Starters 243 (Rated)"
+      },
+      {
+        "timestamp": 1790726400000,
+        "rating": 1642,
+        "name": "Starters 258 (Rated)"
       }
     ]
   },
   "gfg": {
-    "totalSolved": 146
+    "totalSolved": 147
   },
   "heatmap": [
     {
@@ -1718,6 +1723,6 @@
   ],
   "errors": [],
   "totalActiveDays": 317,
-  "totalSolvedAllPlatforms": 1525,
-  "lastUpdated": "2026-12-01T08:36:51.868Z"
+  "totalSolvedAllPlatforms": 1526,
+  "lastUpdated": "2026-12-02T15:12:03.923Z"
 }
