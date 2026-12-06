@@ -25,7 +25,7 @@ const OpenSource = () => {
             </span>
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto mt-2">
-            Production root-cause diagnosis, maintainer triage, and verified AI reference memory
+            Production root-cause diagnosis, upstream fixes, and verified AI reference memory
           </p>
         </div>
 
@@ -54,9 +54,9 @@ const OpenSource = () => {
                       ★ 1.2k+ Stars
                     </a>
 
-                    <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center gap-1.5">
+                    <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
                       <ShieldCheck className="w-3.5 h-3.5" />
-                      Issue #23106 &middot; Triaged
+                      Fixed in #23171
                     </span>
                   </div>
                 </div>
@@ -73,7 +73,7 @@ const OpenSource = () => {
                   </div>
 
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Tracked down a production bug on <strong className="text-foreground font-semibold">PostHog&rsquo;s</strong> interactive hiring globe where hover tooltips disappeared and dragging stuttered in Brave Browser. Traced it to Brave&rsquo;s canvas privacy noise slightly shifting pixel RGB values, breaking how the map detects hovered countries. Opened <span className="font-mono text-foreground font-medium">PR #22200</span> with screen-recorded repros and root-cause analysis; maintainer <span className="font-mono text-foreground font-medium">@brittanyjoiner15</span> confirmed the bug and opened <strong className="text-foreground font-semibold">Issue #23106</strong> (crediting <span className="font-mono text-foreground font-medium">@0xAditya-Labs</span>) to finalize the fix for their pinned dependency.
+                    Tracked down a production bug on <strong className="text-foreground font-semibold">PostHog&rsquo;s</strong> interactive hiring globe where hover tooltips disappeared and dragging stuttered in Brave Browser. Traced it to Brave&rsquo;s canvas privacy noise slightly shifting pixel RGB values, breaking how the map detects hovered countries. Reported in <span className="font-mono text-foreground font-medium">PR #22200</span> with screen-recorded repros and root-cause analysis; maintainer <span className="font-mono text-foreground font-medium">@brittanyjoiner15</span> verified it in <strong className="text-foreground font-semibold">Issue #23106</strong> (crediting <span className="font-mono text-foreground font-medium">@0xAditya-Labs</span>), leading PostHog&rsquo;s engineering team to ship the fix in <strong className="text-foreground font-semibold font-mono">PR #23171</strong>.
                   </p>
                 </div>
 
@@ -103,8 +103,17 @@ const OpenSource = () => {
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline transition-colors"
                 >
                   <Github className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <span>View Issue #23106</span>
+                  <span>Issue #23106</span>
                   <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://github.com/PostHog/posthog.com/pull/23171"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline transition-colors"
+                >
+                  <span>Fix PR #23171</span>
+                  <ExternalLink className="w-3 h-3" />
                 </a>
                 <a
                   href="https://github.com/PostHog/posthog.com/pull/22200"
@@ -112,7 +121,7 @@ const OpenSource = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground hover:underline transition-colors"
                 >
-                  <span>PR #22200 (closed into issue)</span>
+                  <span>Report PR #22200</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>

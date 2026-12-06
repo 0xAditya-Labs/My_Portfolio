@@ -67,7 +67,7 @@ COMPETITIVE PROGRAMMING & ACHIEVEMENTS:
 - Hackmol: Organized Hackmol hackathon at NIT Jalandhar.
 - Sports: Winner, Inter-School Badminton Competition.
 OPEN SOURCE:
-- PostHog / posthog.com (1.2k+ GitHub stars, Maintainer Triaged — Issue #23106): Tracked down a bug on PostHog's hiring globe where hover tooltips disappeared and dragging stuttered in Brave Browser due to canvas privacy noise shifting pixel RGB values and breaking amCharts hit-testing. Opened PR #22200 with screen recordings and root-cause analysis; maintainer @brittanyjoiner15 verified the bug and filed Issue #23106 (https://github.com/PostHog/posthog.com/issues/23106) crediting @0xAditya-Labs.
+- PostHog / posthog.com (1.2k+ GitHub stars, Issue #23106 — Fixed in PR #23171): Tracked down a bug on PostHog's hiring globe where hover tooltips disappeared and dragging stuttered in Brave Browser due to canvas privacy noise shifting pixel RGB values and breaking amCharts hit-testing. Reported in PR #22200 with screen recordings and root-cause analysis; maintainer @brittanyjoiner15 verified the bug in Issue #23106 (https://github.com/PostHog/posthog.com/issues/23106) crediting @0xAditya-Labs, leading PostHog's engineering team to ship the fix in PR #23171.
 - Official Reference Contributor to XERJ Corpus Hub (xerj-org/xerj, >19,000 GitHub stars): curated TypeScript & 3D canvas patterns from 0xAditya-Labs/My_Portfolio (commit 4c18ca9098) into the global MCP/agent memory index (profile: https://hub.xerj.org/contributors/0xAditya-Labs).
 ADDITIONAL INFORMATION:
 Languages: English, Hindi, Punjabi
