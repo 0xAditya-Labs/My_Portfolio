@@ -6,8 +6,8 @@
     "contestsCount": 51,
     "easySolved": 281,
     "mediumSolved": 460,
-    "hardSolved": 98,
-    "totalSolved": 839,
+    "hardSolved": 99,
+    "totalSolved": 840,
     "history": [
       {
         "timestamp": 1723905000000,
@@ -840,10 +840,6 @@
     "totalSolved": 147
   },
   "heatmap": [
-    {
-      "date": "2025-12-09",
-      "count": 2
-    },
     {
       "date": "2025-12-10",
       "count": 1
@@ -1715,10 +1711,14 @@
     {
       "date": "2026-12-05",
       "count": 4
+    },
+    {
+      "date": "2026-12-09",
+      "count": 1
     }
   ],
   "errors": [],
   "totalActiveDays": 316,
-  "totalSolvedAllPlatforms": 1528,
-  "lastUpdated": "2026-12-09T03:49:32.921Z"
+  "totalSolvedAllPlatforms": 1529,
+  "lastUpdated": "2026-12-10T07:44:19.770Z"
 }
