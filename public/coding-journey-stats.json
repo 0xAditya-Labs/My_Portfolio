@@ -2,7 +2,7 @@
   "leetcode": {
     "currentRating": 2003,
     "maxRating": 2003,
-    "topPercentage": 2.64,
+    "topPercentage": 2.65,
     "contestsCount": 51,
     "easySolved": 281,
     "mediumSolved": 460,
@@ -840,10 +840,6 @@
     "totalSolved": 147
   },
   "heatmap": [
-    {
-      "date": "2025-12-10",
-      "count": 1
-    },
     {
       "date": "2025-12-20",
       "count": 6
@@ -1718,7 +1714,7 @@
     }
   ],
   "errors": [],
-  "totalActiveDays": 316,
+  "totalActiveDays": 315,
   "totalSolvedAllPlatforms": 1529,
-  "lastUpdated": "2026-12-10T07:44:19.770Z"
+  "lastUpdated": "2026-12-11T09:18:33.650Z"
 }
