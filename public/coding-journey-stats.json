@@ -841,10 +841,6 @@
   },
   "heatmap": [
     {
-      "date": "2025-12-20",
-      "count": 6
-    },
-    {
       "date": "2025-12-21",
       "count": 4
     },
@@ -1718,7 +1714,7 @@
     }
   ],
   "errors": [],
-  "totalActiveDays": 316,
+  "totalActiveDays": 315,
   "totalSolvedAllPlatforms": 1532,
-  "lastUpdated": "2026-12-19T21:31:19.016Z"
+  "lastUpdated": "2026-12-20T21:48:30.571Z"
 }
