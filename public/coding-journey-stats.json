@@ -1,13 +1,13 @@
 {
   "leetcode": {
-    "currentRating": 2003,
+    "currentRating": 1995,
     "maxRating": 2003,
-    "topPercentage": 2.65,
-    "contestsCount": 51,
-    "easySolved": 282,
-    "mediumSolved": 462,
+    "topPercentage": 2.76,
+    "contestsCount": 52,
+    "easySolved": 284,
+    "mediumSolved": 466,
     "hardSolved": 100,
-    "totalSolved": 844,
+    "totalSolved": 850,
     "history": [
       {
         "timestamp": 1723905000000,
@@ -268,6 +268,11 @@
         "timestamp": 1794061800000,
         "rating": 2003,
         "contestName": "Biweekly Contest 195"
+      },
+      {
+        "timestamp": 1797690600000,
+        "rating": 1995,
+        "contestName": "Biweekly Contest 198"
       }
     ]
   },
@@ -1707,10 +1712,14 @@
     {
       "date": "2026-12-23",
       "count": 1
+    },
+    {
+      "date": "2026-12-24",
+      "count": 13
     }
   ],
   "errors": [],
-  "totalActiveDays": 314,
-  "totalSolvedAllPlatforms": 1533,
-  "lastUpdated": "2026-12-23T23:19:02.739Z"
+  "totalActiveDays": 315,
+  "totalSolvedAllPlatforms": 1539,
+  "lastUpdated": "2026-12-24T23:07:09.624Z"
 }
